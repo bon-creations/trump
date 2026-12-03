@@ -1,4 +1,4 @@
-const CACHE = "bon-card-club-v1";
+const CACHE = "bon-card-club-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

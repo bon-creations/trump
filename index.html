@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6b1e2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BON CARD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>BON CARD CLUB</title>
 <style>
   :root{
@@ -1650,6 +1658,9 @@ function speak(name, key){
   // ブラウザの自動再生制限のため、最初の操作で開始
   document.addEventListener("pointerdown", function once(){ playBgm(); document.removeEventListener("pointerdown", once); }, { passive: true });
   syncBgmBtn();
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
   $("btnName").onclick = () => {
     let v = $("inName").value.trim();
     if (!v) { $("inName").focus(); return; }

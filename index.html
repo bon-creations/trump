@@ -47,6 +47,17 @@
   .gi b{color:var(--gold)}
   .gi-sub{font-size:13px;opacity:.85;margin-top:6px;line-height:1.6;text-align:left}
   .guide{font-size:14px;line-height:1.9;opacity:.92;margin-top:14px;text-align:left;display:inline-block}
+  .otb{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#0b3b24;padding:4px;border-radius:8px;width:100%;max-width:420px;box-sizing:border-box;aspect-ratio:1;margin:0 auto}
+  .otc{background:#1d7a47;display:flex;align-items:center;justify-content:center;border-radius:3px;position:relative}
+  .otc.ok{cursor:pointer}.otc.ok::after{content:"";width:24%;height:24%;border-radius:50%;background:rgba(255,215,0,.85)}
+  .otc.lastmv{outline:2px solid #ffd54a;outline-offset:-2px}
+  .otd{width:82%;height:82%;border-radius:50%;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+  .otd.bk{background:radial-gradient(circle at 35% 30%,#666,#111 70%)}
+  .otd.wh{background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 75%)}
+  #optDf{display:flex;flex-direction:column;gap:8px}
+  #optDf .dfrow{display:flex;gap:10px;align-items:center;text-align:left}
+  #optDf .opt{min-width:132px;flex:0 0 auto}
+  #optDf .dfd{font-size:13px;line-height:1.5;opacity:.9}
   .hintbar{background:rgba(255,215,0,.12);border:1px dashed var(--gold);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6;text-align:center}
   .rules{font-size:14px;line-height:1.8;background:rgba(0,0,0,.2);border-radius:10px;padding:10px 14px}
   .rules b{color:var(--gold)}
@@ -220,13 +231,23 @@
   </div></details>
   <details class="rb" data-g="daifugo"><summary>大富豪</summary>
   <div class="rules">
-    1. 52枚を全員に配ります。ジョーカーは使いません。<br>
+    1. 52枚を全員に配ります（「ジョーカー」ルールをONにすると、ジョーカー2枚が加わります）。<br>
 2. 強さは、<b>3が一番弱く、2が一番強い</b>です（3→4→…→K→A→2）。<br>
-3. ♣の3を持っている人から始めます。最初の人は好きなカードを出します。<br>
-4. 同じ数字のカードは、まとめて出せます。次の人は<b>同じ枚数で強いカード</b>を出します。<br>
+3. ♣の3を持っている人から始めます。最初の人は好きな札を出します。<br>
+4. 同じ数字の札は、まとめて出せます。次の人は<b>同じ枚数で強い札</b>を出します。<br>
 5. 出せない、または出さないときは「パス」です。全員がパスしたら場が流れて、最後に出した人からまた始まります。<br>
 6. 手札がなくなった人から「あがり」で、早い順に順位がつきます。<br>
-※ 革命や8切りなどの特別ルールは、ありません。
+<b>ローカルルール</b>（ゲームの設定で、1つずつ ON / OFF できます）<br>
+・<b>8切り</b>：8を出すと場が流れて、同じ人がもう一度出せます。<br>
+・<b>革命</b>：同じ数字を4枚以上出すと、強さが逆になります。もう一度出ると元にもどります。<br>
+・<b>11バック</b>：Jを出すと、場が流れるまで強さが逆になります。<br>
+・<b>しばり</b>：同じマークが続けて出ると、場が流れるまでそのマークしか出せません。<br>
+・<b>階段</b>：同じマークで3枚以上つながった数字を、まとめて出せます（つながり方は 3→4→…→K→A→2 の順です）。<br>
+・<b>5スキップ</b>：5を出すと、次の人が飛ばされます。<br>
+・<b>9リバース</b>：9を出すと、順番の向きが逆になります。<br>
+・<b>ジョーカー</b>：2枚入り。何にでもなれる札で、1枚だけで出すと最強です。<br>
+・<b>スペ3返し</b>：場がジョーカー1枚のとき、♠の3 1枚で勝てます。<br>
+※ 初めの設定は、8切り・革命・しばりがONです。選んだルールは次回も覚えています。
   </div></details>
   <details class="rb" data-g="speed"><summary>スピード</summary>
   <div class="rules">
@@ -266,9 +287,10 @@
   </div></details>
   <details class="rb" data-g="jiji"><summary>ジジ抜き</summary>
   <div class="rules">
-    ババ抜きと同じ遊び方です。<br>
-手札のペアを捨てて、右どなりの人からカードを引いていき、最後までジョーカーを持っていた人の負けです。<br>
-くわしくは、ババ抜きのルールを見てください。
+    1. ジョーカーは使いません。52枚から<b>1枚をランダムに抜いて</b>、残りを配ります（抜いた札は見られません）。<br>
+2. 遊び方はババ抜きと同じです。ペアを捨てて、右どなりの人から1枚ずつ引きます。<br>
+3. 抜いた札と同じ数字が1枚だけ余るので、それが<b>ジジ</b>です。誰がジジを持っているかは、最後までわかりません。<br>
+4. 最後までジジを持っていた人が<b>負け</b>です。
   </div></details>
   <details class="rb" data-g="fiftyone"><summary>51</summary>
   <div class="rules">
@@ -278,6 +300,32 @@
 4. 合計が<b>ちょうど51</b>になる札を出した人の負けです。<br>
 5. 合計が51を超える札は出せません。出せる札がなくなった人も負けです。<br>
 ※ 手札は補充されません。5枚の使いどころがポイントです。
+  </div></details>
+  <details class="rb" data-g="othello"><summary>オセロ</summary>
+  <div class="rules">
+    1. 8×8の盤で、CPUと<b>1対1</b>で遊びます。あなたが黒（先手）、CPUが白です。<br>
+2. 自分の石で相手の石をはさめるマスに、石を置きます。はさまれた石は、自分の色にひっくり返ります（たて・よこ・ななめ）。<br>
+3. 置ける場所は、金色の点で光ります。置ける場所がないときは、自動でパスになります。<br>
+4. 二人とも置けなくなったら終わりです。石が<b>多い方</b>の勝ちです。<br>
+※ EASYは、ランダムに置きます。NORMALは、ひっくり返せる枚数が多い場所を選びます。HARDは、角を取るのが得意です。
+  </div></details>
+  <details class="rb" data-g="chinchiro"><summary>チンチロ</summary>
+  <div class="rules">
+    1. サイコロ3つをふって、出た目の「役」で勝負します。全部で5ラウンドです。<br>
+2. 役が出るまで、1人<b>3回まで</b>ふり直せます。3回で役が出なければ「目なし」です。<br>
+3. 強さ：<b>ピンゾロ</b>（1-1-1）→ <b>ゾロ目</b>（6が最強、2が最弱）→ <b>シゴロ</b>（4-5-6）→ <b>目</b>（2つ同じ目のとき、残りの1つが目。6が最強）→ 目なし → <b>ヒフミ</b>（1-2-3、最弱）<br>
+4. ラウンドで一番強い役の人が点をもらいます（ピンゾロ3点、ゾロ目・シゴロ2点、それ以外1点）。同じ強さなら引き分けで、点はありません。<br>
+5. 5ラウンドで、点が一番多い人の勝ちです。<br>
+※ 賭けはありません。
+  </div></details>
+  <details class="rb" data-g="yacht"><summary>ヨット</summary>
+  <div class="rules">
+    1. <b>ひとり用</b>で、全12ラウンドです。<br>
+2. 各ラウンド、5つのサイコロを<b>3回まで</b>ふれます。2回目からは、キープしたいサイコロを押して金色にすると、ふり直しません。<br>
+3. ふり終わったら、まだ使っていない役を<b>1つ</b>えらんで、点にします。合わない役をえらぶと0点です。同じ役は1回しか使えません。<br>
+4. 役：1〜6の目（その目の合計）／チョイス（5つの合計）／フォーカード（同じ目が4つ以上で、5つの合計）／フルハウス（3つ＋2つで、5つの合計）／スモールS（4つ連続で15点）／ラージS（5つ連続で30点）／ヨット（5つ全部同じで50点）<br>
+5. 1〜6の目の合計が<b>63点以上</b>なら、ボーナス35点です。<br>
+6. 12ラウンドの合計点が最終得点です。ベストスコアは記録されます。
   </div></details>
   <details class="rb" data-g="mahjong"><summary>麻雀ソリティア</summary>
   <div class="rules">
@@ -316,6 +364,9 @@
     <button class="opt" data-g="blackjack">ブラックジャック</button>
     <button class="opt" data-g="jiji">ジジ抜き</button>
     <button class="opt" data-g="fiftyone">51</button>
+    <button class="opt" data-g="othello">オセロ</button>
+    <button class="opt" data-g="chinchiro">チンチロ</button>
+    <button class="opt" data-g="yacht">ヨット</button>
     <button class="opt" data-g="mahjong">麻雀ソリティア</button>
   </div>
   <div class="gi" id="gameInfo"></div>
@@ -335,6 +386,10 @@
     <button class="opt" data-l="hard">HARD</button>
   </div>
     <div class="gi-sub">EASY：ゆっくり考えて、まちがえやすい<br>NORMAL：ふつう<br>HARD：はやく考えて、まちがえにくい</div>
+  </div>
+  <div id="boxDf">
+    <div class="step" id="stepDf">④ ローカルルール（押すと ON / OFF）</div>
+    <div id="optDf"></div>
   </div>
   <div class="row" style="margin-top:18px">
     <button class="btn" data-back>もどる</button>
@@ -483,7 +538,7 @@ function speak(name, key){
   const list = (NPC_LINES[name] || {})[key];
   if (!list || !list.length) return "";
   const t = list[Math.floor(Math.random() * list.length)];
-  return `<b>${name}</b>「${t}」`;
+  return `<b>${name}</b>「${JW(t)}」`;
 }
 
   const STORE_KEY = "bon_card_club_babanuki_v1";
@@ -557,7 +612,10 @@ function speak(name, key){
 
   function newGame(){
     clearTimeout(timer);
-    const deck = shuffle(makeDeck());
+    const jiji = game === "jiji";
+    let deck = jiji ? makeDeck().filter(c => !c.joker) : makeDeck();
+    if (jiji) deck.splice(Math.floor(Math.random() * deck.length), 1); // ジジ抜き：1枚だけ抜く
+    deck = shuffle(deck);
     const names = [HUMAN, ...CPU_NAMES.slice(0, cfg.count - 1)];
     const players = names.map((name, i) => ({ name, cpu: i !== 0, hand: [], out: false }));
     // 配布（順番に配る）
@@ -576,7 +634,7 @@ function speak(name, key){
     G.turn = Math.floor(Math.random() * players.length);
     locked = false;
     showOnly($("scrGame"));
-    addLog(`ゲーム開始！ ペアを捨てました。`);
+    addLog(jiji ? "ゲーム開始！ 1枚抜いたので、ペアにならない1枚（ジジ）がどこかにあります。" : `ゲーム開始！ ペアを捨てました。`);
     render();
     playTurn();
   }
@@ -759,7 +817,7 @@ function speak(name, key){
       lg.appendChild(info);
     }
     renderLog();
-    if (G.over) setStatus(G.loser === 0 ? "ジョーカーを もって しまいました…" : "ジョーカーを もっていた人が まけです");
+    if (G.over) setStatus(JW(G.loser === 0 ? "ジョーカーを もって しまいました…" : "ジョーカーを もっていた人が まけです"));
   }
 
   function renderLog(){
@@ -778,13 +836,13 @@ function speak(name, key){
     if (youPos > 0) s.best = s.best ? Math.min(s.best, youPos) : youPos;
     saveStats(s);
 
-    $("resTitle").textContent = lost ? "まけ…ジョーカーを もって いました" : "かち！ ジョーカーを のこしませんでした";
+    $("resTitle").textContent = JW(lost ? "まけ…ジョーカーを もって いました" : "かち！ ジョーカーを のこしませんでした");
     const body = $("resBody");
     body.innerHTML = "";
     const order = [...G.finished];
     order.forEach((p, i) => {
       const tr = document.createElement("tr");
-      const state = p === G.players[G.loser] ? "まけ（ジョーカー）" : "あがり";
+      const state = p === G.players[G.loser] ? JW("まけ（ジョーカー）") : "あがり";
       tr.innerHTML = `<td>${i + 1}位</td><td>${p.name}</td><td>${state}</td>`;
       body.appendChild(tr);
     });
@@ -819,6 +877,7 @@ function speak(name, key){
 
   // ===== ぶたのしっぽ（基本版） =====
   let game = "baba";
+  const JW = t => game === "jiji" ? t.replace(/ジョーカー/g, "ジジ") : t; // ジジ抜きでは「ジョーカー」を「ジジ」と表示
   let P = null;
   function pigLog(msg){
     P.logs.unshift(msg); P.logs = P.logs.slice(0, 40);
@@ -1244,26 +1303,82 @@ function speak(name, key){
   }
   const RED = c => c.suit === "♥" || c.suit === "♦";
 
-  // ---- 大富豪 ----
-  const DF_STR = c => (c.rank + 11) % 13; // 3が最弱、2が最強
+  // ---- 大富豪（ローカルルールつき）----
+  const DF_STR = c => (c.rank + 11) % 13; // 3が最弱、2が最強（0〜12）
+  const DF_RULES = [
+    ["eight",   "8切り",       "8を出すと場が流れて、同じ人がもう一度出せる"],
+    ["rev",     "革命",        "同じ数字を4枚以上出すと、強さが逆になる（もう一度出ると元にもどる）"],
+    ["jback",   "11バック",    "Jを出すと、場が流れるまで強さが逆になる"],
+    ["shibari", "しばり",      "同じマークが続けて出ると、場が流れるまでそのマークしか出せない"],
+    ["stair",   "階段",        "同じマークで3枚以上つながった数字を、まとめて出せる"],
+    ["five",    "5スキップ",   "5を出すと、次の人が飛ばされる"],
+    ["nine",    "9リバース",   "9を出すと、順番の向きが逆になる"],
+    ["joker",   "ジョーカー",  "ジョーカー2枚入り。何にでもなれて、1枚だけなら最強"],
+    ["spe3",    "スペ3返し",   "ジョーカー1枚の場に、♠の3 1枚で勝てる（ジョーカー入りのとき）"]
+  ];
+  const DF_KEY = "bon_card_club_dfrules";
+  cfg.df = { eight: true, rev: true, jback: false, shibari: true, stair: false, five: false, nine: false, joker: false, spe3: false };
+  try { Object.assign(cfg.df, JSON.parse(localStorage.getItem(DF_KEY) || "{}")); } catch (e) {}
+  const dfRev = () => G2.rev !== G2.jb; // 革命と11バックが重なると元にもどる
+  const dfPow = pl => pl.allJ ? 99 : pl.kind === "stair" ? (dfRev() ? 12 - pl.lo : pl.hi) : (dfRev() ? 12 - pl.idx : pl.idx);
+  const dfHas = (pl, rank) => {
+    if (pl.kind === "stair") { const i = (rank + 11) % 13; return pl.lo <= i && i <= pl.hi; }
+    return !pl.allJ && pl.ranks[0] === rank;
+  };
+  // 選んだ札の組み合わせを判定（出せない形なら null）
+  function dfClassify(cards){
+    const n = cards.length; if (!n) return null;
+    const nat = cards.filter(c => !c.joker), jk = n - nat.length;
+    if (!nat.length) return n <= 2 ? { kind: "set", n, allJ: true, jk, suits: "", ranks: [] } : null;
+    if (nat.every(c => c.rank === nat[0].rank))
+      return { kind: "set", n, idx: DF_STR(nat[0]), jk, ranks: [nat[0].rank], suits: nat.map(c => c.suit).sort().join("") };
+    if (G2.rules.stair && n >= 3 && nat.every(c => c.suit === nat[0].suit)) {
+      const idxs = nat.map(DF_STR).sort((a, b) => a - b);
+      if (new Set(idxs).size === idxs.length) {
+        let lo = idxs[0], hi = idxs[idxs.length - 1];
+        let extra = jk - ((hi - lo + 1) - idxs.length);
+        if (extra >= 0) {
+          while (extra > 0 && hi < 12) { hi++; extra--; }
+          while (extra > 0 && lo > 0) { lo--; extra--; }
+          if (extra === 0) return { kind: "stair", n, lo, hi, jk, suits: nat[0].suit, ranks: [] };
+        }
+      }
+    }
+    return null;
+  }
+  // 場に出せるかのチェック
+  function dfCheck(cards){
+    const pl = dfClassify(cards);
+    if (!pl) return { ok: false, msg: G2.rules.stair ? "同じ数字の札、または同じマークの連番（階段）だけ出せます" : "同じ数字の札だけを出せます（ジョーカーは何にでもなれます）" };
+    const F = G2.fieldPl;
+    if (!F) return { ok: true, pl };
+    if (pl.kind !== F.kind || pl.n !== F.n) return { ok: false, msg: "場と同じ形・同じ枚数で出してください" };
+    if (G2.lock && ![...pl.suits].every(s => G2.lock.includes(s))) return { ok: false, msg: `しばり中です。${G2.lock}の札だけ出せます` };
+    if (G2.rules.spe3 && F.allJ && F.n === 1 && pl.n === 1 && !pl.allJ && pl.suits === "♠" && pl.ranks[0] === 2) return { ok: true, pl };
+    if (dfPow(pl) <= dfPow(F)) return { ok: false, msg: "場の札より強い札を出してください" + (dfRev() ? "（いまは強さが逆です）" : "") };
+    return { ok: true, pl };
+  }
   function newDaifugo(){
     g2Stop(); locked = false;
-    const names = g2Names(), n = names.length;
-    const deck = shuffle(makeDeck().filter(c => !c.joker));
+    const names = g2Names(), n = names.length, R = Object.assign({}, cfg.df);
+    let deck = makeDeck().filter(c => !c.joker);
+    if (R.joker) deck.push({ joker: true }, { joker: true });
+    deck = shuffle(deck);
     const hands = names.map(() => []);
     deck.forEach((c, i) => hands[i % n].push(c));
-    G2 = { kind: "daifugo", hands, players: names.map((name, i) => ({ name, cpu: i !== 0 })),
-      finished: names.map(() => false), order: [], field: [], fieldOwner: -1, passCount: 0, sel: new Set(),
+    hands.forEach(h => h.sort((a, b) => (a.joker ? 99 : DF_STR(a)) - (b.joker ? 99 : DF_STR(b))));
+    G2 = { kind: "daifugo", hands, players: names.map((name, i) => ({ name, cpu: i !== 0 })), rules: R,
+      finished: names.map(() => false), order: [], field: [], fieldPl: null, fieldOwner: -1, passCount: 0, sel: new Set(),
+      rev: false, jb: false, lock: null, dir: 1,
       turn: hands.findIndex(h => h.some(c => c.suit === "♣" && c.rank === 2)), over: false, logs: [] };
     showOnly($("scrG2")); $("g2Log").innerHTML = "";
-    g2Log("大富豪開始！ 強さは 3 がいちばん弱く、2 がいちばん強いです。同じ枚数で強い札を出します。");
+    const on = DF_RULES.filter(r => R[r[0]]).map(r => r[1]);
+    g2Log("大富豪開始！ 強さは 3 がいちばん弱く、2 がいちばん強いです。");
+    g2Log("ローカルルール：" + (on.length ? on.join("・") : "なし"));
     dfTurn();
   }
-  function dfNextIdx(i){ const n = G2.players.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (!G2.finished[j]) return j; } return -1; }
-  function dfBeats(cards){
-    if (!G2.field.length) return true;
-    return cards.length === G2.field.length && DF_STR(cards[0]) > DF_STR(G2.field[0]);
-  }
+  function dfNextIdx(i){ const n = G2.players.length; for (let k = 1; k <= n; k++) { const j = (((i + G2.dir * k) % n) + n) % n; if (!G2.finished[j]) return j; } return -1; }
+  function dfClearField(){ G2.field = []; G2.fieldPl = null; G2.fieldOwner = -1; G2.passCount = 0; G2.lock = null; G2.jb = false; }
   function dfTurn(){
     if (!G2 || G2.over) return;
     const cur = G2.players[G2.turn];
@@ -1274,55 +1389,102 @@ function speak(name, key){
       timer = setTimeout(dfCpu, THINK[cfg.level]);
     } else {
       locked = false;
-      g2Status(G2.field.length ? "同じ枚数で強い札を出すか、パスしてください" : "札をタップして選び、「出す」を押してください（同じ数字なら複数枚OK）");
+      g2Status(G2.field.length ? "場に合う強い札を出すか、パスしてください" : "札をタップして選び、「出す」を押してください（同じ数字なら複数枚OK）");
       dfRender(true);
       g2Btns(G2.field.length ? "パス" : null, dfHumanPass, "出す", dfHumanPlay);
     }
   }
+  // CPUが出せる組み合わせを全部さがす
+  function dfCandidates(h){
+    const out = [], R = G2.rules;
+    const nat = h.filter(c => !c.joker), jokers = h.filter(c => c.joker);
+    const byRank = {}; nat.forEach(c => (byRank[c.rank] = byRank[c.rank] || []).push(c));
+    for (const r in byRank) {
+      const arr = byRank[r];
+      for (let m = 1; m < (1 << arr.length); m++) {
+        const sub = arr.filter((_, i) => (m >> i) & 1);
+        for (let j = 0; j <= jokers.length; j++) out.push([...sub, ...jokers.slice(0, j)]);
+      }
+    }
+    for (let j = 1; j <= jokers.length; j++) out.push(jokers.slice(0, j));
+    if (R.stair) {
+      for (const s of SUITS) {
+        const have = {}; nat.filter(c => c.suit === s).forEach(c => { have[DF_STR(c)] = c; });
+        for (let lo = 0; lo <= 10; lo++) for (let hi = lo + 2; hi <= 12; hi++) {
+          const need = []; let miss = 0;
+          for (let i = lo; i <= hi; i++) { if (have[i]) need.push(have[i]); else miss++; }
+          if (need.length && miss <= jokers.length) out.push([...need, ...jokers.slice(0, miss)]);
+        }
+      }
+    }
+    return out.filter(cs => dfCheck(cs).ok);
+  }
   function dfCpu(){
     const p = G2.turn, h = G2.hands[p];
-    const groups = {};
-    h.forEach(c => (groups[c.rank] = groups[c.rank] || []).push(c));
-    let opts = Object.values(groups).filter(g => dfBeats(g));
-    opts.sort((a, b) => a.length - b.length || DF_STR(a[0]) - DF_STR(b[0]));
+    const opts = dfCandidates(h);
     if (!opts.length) return dfPass(p);
-    const pick = cfg.level === "easy" ? opts[Math.floor(Math.random() * opts.length)] : opts[0];
+    const leading = !G2.fieldPl;
+    let pick;
+    if (cfg.level === "easy") pick = opts[Math.floor(Math.random() * opts.length)];
+    else {
+      const key = cs => [cs.filter(c => c.joker).length, leading ? -cs.length : 0, dfPow(dfClassify(cs))];
+      opts.sort((a, b) => { const x = key(a), y = key(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
+      pick = opts[0];
+    }
     dfPlay(p, pick);
   }
   function dfHumanPlay(){
     if (locked || !G2 || G2.over) return;
     const cards = [...G2.sel].sort((a, b) => a - b).map(i => G2.hands[0][i]);
     if (!cards.length) return g2Status("出す札を選んでください");
-    if (cards.some(c => c.rank !== cards[0].rank)) return g2Status("同じ数字の札だけを出せます");
-    if (!dfBeats(cards)) return g2Status("場の札より強い、同じ枚数の札を出してください");
+    const r = dfCheck(cards);
+    if (!r.ok) return g2Status(r.msg);
     dfPlay(0, cards);
   }
   function dfHumanPass(){ if (locked || !G2 || G2.over || !G2.field.length) return; dfPass(0); }
   function dfPlay(p, cards){
-    const h = G2.hands[p];
+    const h = G2.hands[p], R = G2.rules, pl = dfClassify(cards), F = G2.fieldPl;
     cards.forEach(c => h.splice(h.indexOf(c), 1));
-    G2.field = cards; G2.fieldOwner = p; G2.passCount = 0; G2.sel.clear();
-    g2Log(`${G2.players[p].name}が ${cards.map(c => c.suit + RK[c.rank]).join(" ")} を出しました。`);
+    if (R.shibari && F && !G2.lock && pl.kind === F.kind && pl.n === F.n && !pl.jk && !F.jk && pl.suits && pl.suits === F.suits) {
+      G2.lock = pl.suits; g2Log(`しばり！ ${pl.suits}の札しか出せません。`);
+    }
+    G2.field = cards; G2.fieldPl = pl; G2.fieldOwner = p; G2.passCount = 0; G2.sel.clear();
+    g2Log(`${G2.players[p].name}が ${cards.map(c => c.joker ? "JOKER" : c.suit + RK[c.rank]).join(" ")} を出しました。`);
+    if (R.rev && pl.kind === "set" && pl.n >= 4) { G2.rev = !G2.rev; g2Log("革命！ 強さが逆になりました。"); }
+    if (R.jback && dfHas(pl, 10)) { G2.jb = !G2.jb; g2Log("11バック！ 場が流れるまで強さが逆です。"); }
+    if (R.nine && dfHas(pl, 8)) { G2.dir = -G2.dir; g2Log("9リバース！ 順番の向きが逆になりました。"); }
+    const eight = R.eight && dfHas(pl, 7), skip = R.five && dfHas(pl, 4);
     if (!h.length) { G2.finished[p] = true; G2.order.push(p); g2Log(`${G2.players[p].name}があがりました！`); }
-    dfAfter(p);
+    dfAfter(p, eight, skip);
   }
   function dfPass(p){ g2Log(`${G2.players[p].name}はパスしました。`); G2.passCount++; dfAfter(p); }
-  function dfAfter(p){
+  function dfAfter(p, eight, skip){
     if (G2.finished.filter(x => !x).length <= 1) {
       G2.players.forEach((_, i) => { if (!G2.finished[i]) G2.order.push(i); });
       return dfEnd();
+    }
+    if (eight) {
+      g2Log("8切り！ 場が流れました。");
+      dfClearField();
+      G2.turn = G2.finished[p] ? dfNextIdx(p) : p;
+      return dfTurn();
+    }
+    let cur = p;
+    if (skip) {
+      const s = dfNextIdx(p);
+      if (s >= 0 && s !== p) { g2Log(`5スキップ！ ${G2.players[s].name}は飛ばされました。`); G2.passCount++; cur = s; }
     }
     if (G2.fieldOwner >= 0) {
       const activeOthers = G2.players.map((_, i) => i).filter(i => i !== G2.fieldOwner && !G2.finished[i]).length;
       if (G2.passCount >= activeOthers) {
         const ow = G2.fieldOwner;
-        G2.field = []; G2.fieldOwner = -1; G2.passCount = 0;
+        dfClearField();
         g2Log("場が流れました。");
         G2.turn = G2.finished[ow] ? dfNextIdx(ow) : ow;
         return dfTurn();
       }
     }
-    G2.turn = dfNextIdx(p);
+    G2.turn = dfNextIdx(cur);
     dfTurn();
   }
   function dfEnd(){
@@ -1335,7 +1497,12 @@ function speak(name, key){
   function dfRender(humanTurn){
     const t = $("g2Table"); t.innerHTML = "";
     const f = document.createElement("div"); f.className = "panel"; f.style.textAlign = "center";
-    f.innerHTML = `<div style="font-size:14px;margin-bottom:6px">場</div>`;
+    const tags = [];
+    if (dfRev()) tags.push("強さ逆転中");
+    if (G2.jb) tags.push("11バック中");
+    if (G2.lock) tags.push(`しばり：${G2.lock}`);
+    if (G2.dir < 0) tags.push("向き：逆");
+    f.innerHTML = `<div style="font-size:14px;margin-bottom:6px">場${tags.length ? `　<span style="color:var(--gold)">【${tags.join("／")}】</span>` : ""}</div>`;
     const fh = document.createElement("div"); fh.className = "hand"; fh.style.justifyContent = "center";
     if (G2.field.length) G2.field.forEach(c => fh.appendChild(cardEl(c))); else fh.textContent = "（なし）";
     f.appendChild(fh); t.appendChild(f);
@@ -1353,6 +1520,257 @@ function speak(name, key){
       hand.appendChild(el);
     });
     t.appendChild(hand);
+  }
+
+  // ---- オセロ（あなた＝黒 vs CPU＝白）----
+  const OT_DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  function otFlips(b, r, c, me){
+    if (b[r][c]) return [];
+    const out = [];
+    for (const [dr, dc] of OT_DIRS) {
+      let rr = r + dr, cc = c + dc; const line = [];
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr][cc] === -me) { line.push([rr, cc]); rr += dr; cc += dc; }
+      if (line.length && rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr][cc] === me) out.push(...line);
+    }
+    return out;
+  }
+  function otMoves(b, me){
+    const m = [];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const f = otFlips(b, r, c, me); if (f.length) m.push({ r, c, f }); }
+    return m;
+  }
+  const otCount = (b, me) => b.reduce((a, row) => a + row.filter(x => x === me).length, 0);
+  function newOthello(){
+    g2Stop(); locked = false;
+    const b = Array.from({ length: 8 }, () => Array(8).fill(0));
+    b[3][3] = -1; b[3][4] = 1; b[4][3] = 1; b[4][4] = -1;
+    G2 = { kind: "othello", b, turn: 1, over: false, last: null, cpuName: CPU_NAMES[0], logs: [] };
+    showOnly($("scrG2")); $("g2Log").innerHTML = ""; g2Btns(null, null, null, null);
+    g2Log(`オセロ開始！ あなたは黒（先手）、${G2.cpuName}は白です。`);
+    otTurn();
+  }
+  function otTurn(){
+    if (!G2 || G2.over) return;
+    const mv = otMoves(G2.b, G2.turn);
+    if (!mv.length) {
+      const other = otMoves(G2.b, -G2.turn);
+      if (!other.length) return otEnd();
+      g2Log(`${G2.turn === 1 ? "あなた" : G2.cpuName}は置ける場所がないので、パスです。`);
+      G2.turn = -G2.turn;
+      return otTurn();
+    }
+    otRender();
+    if (G2.turn === 1) { locked = false; g2Status("あなたの番です。光っているマスに黒を置いてください"); }
+    else { locked = true; g2Status(`${G2.cpuName}が 考えています…`); timer = setTimeout(otCpu, THINK[cfg.level] + 300); }
+  }
+  function otCpu(){
+    if (!G2 || G2.over) return;
+    const mv = otMoves(G2.b, -1);
+    if (!mv.length) return otTurn();
+    let pick;
+    if (cfg.level === "easy") pick = mv[Math.floor(Math.random() * mv.length)];
+    else {
+      const W = (r, c) => {
+        const er = r === 0 || r === 7, ec = c === 0 || c === 7;
+        if (er && ec) return 100;
+        const nr = r <= 1 || r >= 6, nc = c <= 1 || c >= 6;
+        if (nr && nc && !er && !ec) return -40;   // 角のとなり（斜め）は避ける
+        if (nr && nc) return -15;                  // 角のとなり
+        if (er || ec) return 8;
+        return 1;
+      };
+      const sc = m => cfg.level === "hard" ? W(m.r, m.c) * 3 + m.f.length : m.f.length;
+      mv.sort((a, b) => sc(b) - sc(a)); pick = mv[0];
+    }
+    otPlace(pick, -1);
+  }
+  function otPlace(m, me){
+    G2.b[m.r][m.c] = me; m.f.forEach(([r, c]) => { G2.b[r][c] = me; });
+    G2.last = [m.r, m.c];
+    g2Log(`${me === 1 ? "あなた" : G2.cpuName}が置きました（${m.f.length}枚ひっくり返した）`);
+    G2.turn = -me; otRender(); timer = setTimeout(otTurn, 450);
+  }
+  function otEnd(){
+    G2.over = true; locked = true; g2Stop(); otRender();
+    const you = otCount(G2.b, 1), cpu = otCount(G2.b, -1);
+    g2Status(`おしまい！ 黒${you} 対 白${cpu}`);
+    setTimeout(() => {
+      const rows = you === cpu ? [["引き分け", HUMAN, `${you}枚`], ["引き分け", G2.cpuName, `${cpu}枚`]]
+        : (you > cpu ? [["1位", HUMAN, `${you}枚`], ["2位", G2.cpuName, `${cpu}枚`]] : [["1位", G2.cpuName, `${cpu}枚`], ["2位", HUMAN, `${you}枚`]]);
+      g2Result(you === cpu ? "ひきわけ！" : you > cpu ? "かち！ あなたの勝ち" : `${G2.cpuName}の勝ち`, rows);
+    }, 1000);
+  }
+  function otRender(){
+    const t = $("g2Table"); t.innerHTML = "";
+    const you = otCount(G2.b, 1), cpu = otCount(G2.b, -1);
+    const sc = document.createElement("div"); sc.className = "seat-name"; sc.style.cssText = "margin-bottom:8px;text-align:center";
+    sc.innerHTML = `<span class="${G2.turn === 1 && !G2.over ? "turn" : ""}">● ${HUMAN}（黒）：${you}</span>　<span class="${G2.turn === -1 && !G2.over ? "turn" : ""}">○ ${G2.cpuName}（白）：${cpu}</span>`;
+    t.appendChild(sc);
+    const grid = document.createElement("div"); grid.className = "otb";
+    const mv = G2.turn === 1 && !G2.over ? otMoves(G2.b, 1) : [];
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const cell = document.createElement("div"); cell.className = "otc";
+      const v = G2.b[r][c];
+      if (G2.last && G2.last[0] === r && G2.last[1] === c) cell.classList.add("lastmv");
+      if (v) { const d = document.createElement("div"); d.className = "otd " + (v === 1 ? "bk" : "wh"); cell.appendChild(d); }
+      const m = mv.find(x => x.r === r && x.c === c);
+      if (m) { cell.classList.add("ok"); cell.onclick = () => { if (locked || G2.over || G2.turn !== 1) return; locked = true; otPlace(m, 1); }; }
+      grid.appendChild(cell);
+    }
+    t.appendChild(grid);
+  }
+
+  // ---- チンチロ（サイコロ3つ・5ラウンド）----
+  const DICE = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+  function ccEval(d){
+    const s = [...d].sort((a, b) => a - b);
+    if (s[0] === s[2]) return s[0] === 1 ? { rank: 100, name: "ピンゾロ", pts: 3 } : { rank: 80 + s[0], name: `${s[0]}のゾロ目`, pts: 2 };
+    if (s[0] === 4 && s[1] === 5 && s[2] === 6) return { rank: 70, name: "シゴロ", pts: 2 };
+    if (s[0] === 1 && s[1] === 2 && s[2] === 3) return { rank: 1, name: "ヒフミ", pts: 0 };
+    if (s[0] === s[1]) return { rank: 10 + s[2], name: `目は${s[2]}`, pts: 1 };
+    if (s[1] === s[2]) return { rank: 10 + s[0], name: `目は${s[0]}`, pts: 1 };
+    return null;
+  }
+  function newChin(){
+    g2Stop(); locked = false;
+    const names = g2Names();
+    G2 = { kind: "chin", players: names.map((name, i) => ({ name, cpu: i !== 0, score: 0 })), round: 1, rounds: 5, turn: 0, cur: null, res: names.map(() => null), over: false, logs: [] };
+    showOnly($("scrG2")); $("g2Log").innerHTML = "";
+    g2Log("チンチロ開始！ 5ラウンドで、いちばん点を取った人の勝ちです。");
+    ccStart();
+  }
+  function ccStart(){
+    if (!G2 || G2.over) return;
+    const cur = G2.players[G2.turn];
+    G2.cur = { dice: [], tries: 0 };
+    ccRender();
+    if (cur.cpu) { locked = true; g2Btns(null, null, null, null); g2Status(`${cur.name}の番`); timer = setTimeout(ccRoll, THINK[cfg.level] + 500); }
+    else { locked = false; g2Status("あなたの番です。サイコロをふってください（役が出るまで3回まで）"); g2Btns(null, null, "サイコロをふる", ccRoll); }
+  }
+  function ccRoll(){
+    if (!G2 || G2.over) return;
+    const cur = G2.players[G2.turn], c = G2.cur;
+    if (!cur.cpu && locked) return;
+    c.dice = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)); c.tries++;
+    const y = ccEval(c.dice);
+    if (y || c.tries >= 3) {
+      const fin = y || { rank: 5, name: "目なし", pts: 1 };
+      G2.res[G2.turn] = { dice: c.dice.slice(), yaku: fin };
+      g2Log(`${cur.name}：${c.dice.map(d => DICE[d - 1]).join(" ")} → <b>${fin.name}</b>`);
+      locked = true; g2Btns(null, null, null, null); ccRender();
+      timer = setTimeout(ccNext, 1000);
+    } else {
+      ccRender();
+      if (cur.cpu) { g2Status(`${cur.name}：役なし… もう一度ふります`); timer = setTimeout(ccRoll, 700); }
+      else g2Status(`役なし…（${c.tries}回目）もう一度ふってください`);
+    }
+  }
+  function ccNext(){
+    if (G2.turn < G2.players.length - 1) { G2.turn++; return ccStart(); }
+    const top = Math.max(...G2.res.map(r => r.yaku.rank));
+    const win = G2.res.map((r, i) => r.yaku.rank === top ? i : -1).filter(i => i >= 0);
+    if (win.length === 1) { const w = win[0], pts = Math.max(1, G2.res[w].yaku.pts); G2.players[w].score += pts; g2Log(`ラウンド${G2.round}：${G2.players[w].name}の勝ち！ +${pts}点`); }
+    else g2Log(`ラウンド${G2.round}：引き分け（点なし）`);
+    ccRender(true);
+    if (G2.round >= G2.rounds) return setTimeout(ccEnd, 1500);
+    timer = setTimeout(() => { G2.round++; G2.turn = 0; G2.res = G2.players.map(() => null); ccStart(); }, 1800);
+  }
+  function ccEnd(){
+    G2.over = true; locked = true; g2Btns(null, null, null, null);
+    const order = G2.players.map((p, i) => i).sort((a, b) => G2.players[b].score - G2.players[a].score);
+    const topScore = G2.players[order[0]].score, tie = G2.players.filter(p => p.score === topScore).length > 1;
+    g2Result(tie ? "ひきわけ！" : order[0] === 0 ? "かち！ あなたの勝ち" : `${G2.players[order[0]].name}の勝ち`, order.map((i, k) => [`${k + 1}位`, G2.players[i].name, `${G2.players[i].score}点`]));
+  }
+  function ccRender(showAll){
+    const t = $("g2Table"); t.innerHTML = "";
+    const head = document.createElement("div"); head.style.cssText = "text-align:center;margin-bottom:8px;color:var(--gold)";
+    head.textContent = `ラウンド ${G2.round} / ${G2.rounds}`; t.appendChild(head);
+    G2.players.forEach((p, i) => {
+      const row = document.createElement("div"); row.className = "panel"; row.style.cssText = "margin-bottom:8px;text-align:center";
+      const r = G2.res[i], now = i === G2.turn && !G2.over && !r;
+      const dice = r ? r.dice : (i === G2.turn && G2.cur ? G2.cur.dice : []);
+      const yk = r ? `<b style="color:var(--gold)">${r.yaku.name}</b>` : (now && G2.cur && G2.cur.tries ? `${G2.cur.tries}回目…` : "");
+      row.innerHTML = `<div class="${now ? "turn seat-name" : "seat-name"}">${p.name}　<span style="opacity:.85">${p.score}点</span></div>` +
+        `<div style="font-size:44px;line-height:1.2;min-height:54px;letter-spacing:6px">${dice.length ? dice.map(d => DICE[d - 1]).join("") : "・・・"}</div><div style="min-height:22px">${yk}</div>`;
+      t.appendChild(row);
+    });
+  }
+
+  // ---- ヨット（ひとり用・12ラウンド）----
+  const YC_CATS = [
+    ["ones","1の目"],["twos","2の目"],["threes","3の目"],["fours","4の目"],["fives","5の目"],["sixes","6の目"],
+    ["choice","チョイス（合計）"],["four","フォーカード（合計）"],["full","フルハウス（合計）"],["sst","スモールS（15点）"],["lst","ラージS（30点）"],["yacht","ヨット（50点）"]
+  ];
+  function ycScore(key, d){
+    const cnt = [0, 0, 0, 0, 0, 0, 0]; d.forEach(x => cnt[x]++);
+    const sum = d.reduce((a, b) => a + b, 0), has = s => s.every(v => cnt[v] > 0);
+    switch (key) {
+      case "ones": return cnt[1]; case "twos": return cnt[2] * 2; case "threes": return cnt[3] * 3;
+      case "fours": return cnt[4] * 4; case "fives": return cnt[5] * 5; case "sixes": return cnt[6] * 6;
+      case "choice": return sum;
+      case "four": return cnt.some(c => c >= 4) ? sum : 0;
+      case "full": return cnt.some(c => c === 3) && cnt.some(c => c === 2) ? sum : 0;
+      case "sst": return has([1,2,3,4]) || has([2,3,4,5]) || has([3,4,5,6]) ? 15 : 0;
+      case "lst": return has([1,2,3,4,5]) || has([2,3,4,5,6]) ? 30 : 0;
+      case "yacht": return cnt.some(c => c === 5) ? 50 : 0;
+    }
+  }
+  const YC_BEST = "bon_card_club_yacht_best";
+  function newYacht(){
+    g2Stop(); locked = false;
+    G2 = { kind: "yacht", dice: [], held: [false, false, false, false, false], left: 3, round: 1, used: {}, over: false, logs: [] };
+    showOnly($("scrG2")); $("g2Log").innerHTML = "";
+    g2Log("ヨット開始！ 全12ラウンド。サイコロを最大3回ふって、役を1つえらんで点にします。");
+    ycRender();
+  }
+  const ycUpper = () => ["ones","twos","threes","fours","fives","sixes"].reduce((a, k) => a + (G2.used[k] || 0), 0);
+  const ycTotal = () => Object.values(G2.used).reduce((a, b) => a + b, 0) + (ycUpper() >= 63 ? 35 : 0);
+  function ycRoll(){
+    if (!G2 || G2.over || G2.left <= 0) return;
+    for (let i = 0; i < 5; i++) if (!G2.dice.length || !G2.held[i]) { G2.dice[i] = 1 + Math.floor(Math.random() * 6); }
+    G2.left--; ycRender();
+  }
+  function ycPick(key){
+    if (!G2 || G2.over || !G2.dice.length || key in G2.used) return;
+    const s = ycScore(key, G2.dice); G2.used[key] = s;
+    g2Log(`ラウンド${G2.round}：${YC_CATS.find(c => c[0] === key)[1]} → ${s}点`);
+    if (G2.round >= 12) return ycEnd();
+    G2.round++; G2.dice = []; G2.held = [false, false, false, false, false]; G2.left = 3; ycRender();
+  }
+  function ycEnd(){
+    G2.over = true; g2Btns(null, null, null, null);
+    const bonus = ycUpper() >= 63, total = ycTotal();
+    let best = 0; try { best = Number(localStorage.getItem(YC_BEST) || 0); } catch (e) {}
+    const newBest = total > best; if (newBest) { best = total; try { localStorage.setItem(YC_BEST, String(best)); } catch (e) {} }
+    g2Result(newBest ? `ハイスコア！ ${total}点` : `おしまい！ ${total}点`,
+      [["合計", HUMAN, `${total}点`], ["ボーナス", "1〜6の目が63点以上", bonus ? "+35点" : "なし"], ["ベスト", HUMAN, `${best}点`]]);
+  }
+  function ycRender(){
+    const t = $("g2Table"); t.innerHTML = "";
+    const head = document.createElement("div"); head.style.cssText = "text-align:center;margin-bottom:6px;color:var(--gold)";
+    head.innerHTML = `ラウンド ${G2.round} / 12　合計 <b>${ycTotal()}</b>点　（1〜6の目 ${ycUpper()}/63：63点以上で+35）`; t.appendChild(head);
+    const dr = document.createElement("div"); dr.style.cssText = "display:flex;justify-content:center;gap:6px;margin:8px 0";
+    for (let i = 0; i < 5; i++) {
+      const b = document.createElement("button"); b.className = "opt" + (G2.held[i] ? " on" : "");
+      b.style.cssText = "font-size:40px;line-height:1;min-height:64px;padding:4px 6px;min-width:56px";
+      b.textContent = G2.dice.length ? DICE[G2.dice[i] - 1] : "？";
+      b.onclick = () => { if (!G2.dice.length || G2.left === 0) return; G2.held[i] = !G2.held[i]; ycRender(); };
+      dr.appendChild(b);
+    }
+    t.appendChild(dr);
+    const tip = document.createElement("div"); tip.className = "gi-sub"; tip.style.textAlign = "center";
+    tip.textContent = G2.dice.length ? (G2.left > 0 ? "キープしたいサイコロを押すと金色になります（ふり直しません）。" : "もうふれません。役を1つえらんでください。") : "まず「ふる」を押してください。";
+    t.appendChild(tip);
+    const grid = document.createElement("div"); grid.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px";
+    YC_CATS.forEach(([k, label]) => {
+      const b = document.createElement("button"); b.className = "opt"; b.style.cssText = "font-size:14px;min-height:44px;padding:4px 8px";
+      if (k in G2.used) { b.disabled = true; b.style.opacity = ".55"; b.textContent = `${label}：${G2.used[k]}点`; }
+      else { b.textContent = G2.dice.length ? `${label}：${ycScore(k, G2.dice)}点` : label; b.onclick = () => ycPick(k); }
+      grid.appendChild(b);
+    });
+    t.appendChild(grid);
+    g2Btns(null, null, G2.left > 0 ? `ふる（のこり${G2.left}回）` : null, G2.left > 0 ? ycRoll : null);
+    g2Status(G2.dice.length ? (G2.left > 0 ? "キープする札を決めて、もう一度ふるか、役をえらぼう" : "役をえらんでください") : "サイコロをふってください");
   }
 
   // ---- スピード（対CPU 1対1）----
@@ -1756,8 +2174,8 @@ function speak(name, key){
                  hint:"カードを2枚えらんでめくろう。同じ数字ならもう一回めくれるよ。" },
     shichi:    { name:"七並べ", desc:"7から数字をとなりへ並べていく。手札が<b>最初になくなった人</b>の勝ち。", n:1, l:1,
                  hint:"金色にひかるカードが出せるよ。出せないときは「パス」を押そう。" },
-    daifugo:   { name:"大富豪", desc:"前の人より強いカードを出していく。強さは3が弱く、<b>2が最強</b>。早くあがった人が上位。", n:1, l:1,
-                 hint:"同じ枚数で強いカードを出そう。出せないときは「パス」を押そう。" },
+    daifugo:   { name:"大富豪", desc:"前の人より強いカードを出していく。強さは3が弱く、<b>2が最強</b>。早くあがった人が上位。<b>ローカルルール</b>（8切り・革命・しばりなど）を選べる。", n:1, l:1,
+                 hint:"同じ枚数で強い札を出そう。場の上に「しばり」「強さ逆転」などが出るよ。出せないときは「パス」。" },
     speed:     { name:"スピード", desc:"CPUと<b>1対1</b>で同時に勝負。手札を場の±1の数字に重ねて、先に手札をなくした人の勝ち。", n:0, l:1,
                  hint:"場のカードの±1の数字を重ねよう。二人とも出せないときは「ひっくり返す」。" },
     solitaire: { name:"ソリティア", desc:"<b>ひとり用</b>。赤と黒を交互に重ねて、52枚すべてを右上の置き場に積めばクリア。", n:0, l:0,
@@ -1766,10 +2184,16 @@ function speak(name, key){
                  hint:"交換したいカードを押して選び、「交換する」を押そう（交換は1回だけ）。" },
     blackjack: { name:"ブラックジャック", desc:"ディーラーボンと勝負。合計が<b>21に近い方</b>の勝ち。22以上はバースト。", n:0, l:0,
                  hint:"「ヒット」で1枚追加、「スタンド」でそのまま勝負。22以上になったら負けだよ。" },
-    jiji:      { name:"ジジ抜き", desc:"ババ抜きと同じ遊び方。ペアを捨てて、最後に<b>ジョーカー</b>を持っていた人の負け。", n:1, l:1,
-                 hint:"右どなりのボンのカードを1枚えらんで引こう。同じ数字ができたらペアで捨てるよ。" },
+    jiji:      { name:"ジジ抜き", desc:"ジョーカーなし。52枚から<b>1枚をこっそり抜く</b>ので、ペアにならずに残る1枚（ジジ）を最後に持っていた人の負け。", n:1, l:1,
+                 hint:"右どなりのボンのカードを1枚えらんで引こう。どれがジジかは、最後までわからないよ。" },
     fiftyone:  { name:"51", desc:"手札から1枚ずつ出して、場の合計を足していく。<b>ちょうど51</b>にした人の負け。", n:1, l:1,
                  hint:"手札を1枚出すと点数が足されるよ。合計が51になる札は出さないように！" },
+    othello:   { name:"オセロ", desc:"CPUと<b>1対1</b>。黒（あなた）と白でたがいにはさんで、ひっくり返す。最後に石が多い方の勝ち。", n:0, l:1,
+                 hint:"金色の点があるマスに黒を置けるよ。置ける場所がないときは自動でパスになるよ。" },
+    chinchiro: { name:"チンチロ", desc:"サイコロ3つで役を出して勝負。5ラウンドで<b>点が多い人</b>の勝ち。ピンゾロ・ゾロ目・シゴロが強い。", n:1, l:0,
+                 hint:"「サイコロをふる」を押そう。役が出なければ3回までふり直せるよ。" },
+    yacht:     { name:"ヨット", desc:"<b>ひとり用</b>のサイコロゲーム。5つのサイコロを3回までふって、12の役を1つずつ埋めて合計点をきそう。", n:0, l:0,
+                 hint:"キープしたいサイコロを押して、もう一度ふろう。決まったら役のボタンを押して点にするよ。" },
     mahjong:   { name:"麻雀ソリティア", desc:"<b>ひとり用</b>。同じ絵柄の牌を2枚選んで消していく。START を押すと別の画面で遊ぶよ。", n:0, l:0, hint:"" }
   };
   function syncSetup(){
@@ -1777,8 +2201,24 @@ function speak(name, key){
     $("gameInfo").innerHTML = "<b>" + g.name + "</b>　" + g.desc;
     $("boxCount").style.display = g.n ? "" : "none";
     $("boxLevel").style.display = g.l ? "" : "none";
-    $("stepLevel").textContent = (g.n ? "③" : "②") + " CPUの強さ";
+    $("boxDf").style.display = game === "daifugo" ? "" : "none";
+    const NUM = ["①","②","③","④","⑤"]; let k = 1;
+    if (g.n) $("stepCount").textContent = NUM[k++] + " 人数（あなたを ふくむ）";
+    if (g.l) $("stepLevel").textContent = NUM[k++] + " CPUの強さ";
+    $("stepDf").textContent = NUM[k] + " ローカルルール（押すと ON / OFF）";
     $("btnStart").textContent = g.name + " START";
+  }
+  function buildDfOpts(){
+    const box = $("optDf"); box.innerHTML = "";
+    DF_RULES.forEach(([key, label, desc]) => {
+      const row = document.createElement("div"); row.className = "dfrow";
+      const b = document.createElement("button"); b.className = "opt" + (cfg.df[key] ? " on" : "");
+      const set = () => { b.textContent = (cfg.df[key] ? "✔ " : "") + label; b.classList.toggle("on", !!cfg.df[key]); };
+      b.onclick = () => { cfg.df[key] = !cfg.df[key]; set(); try { localStorage.setItem(DF_KEY, JSON.stringify(cfg.df)); } catch (e) {} };
+      set();
+      const d = document.createElement("span"); d.className = "dfd"; d.textContent = desc;
+      row.appendChild(b); row.appendChild(d); box.appendChild(row);
+    });
   }
   function setHint(){
     const t = (GINFO[game] || {}).hint || "";
@@ -1797,11 +2237,15 @@ function speak(name, key){
     else if (game === "poker") newPoker();
     else if (game === "blackjack") newBJ();
     else if (game === "fiftyone") new51();
+    else if (game === "othello") newOthello();
+    else if (game === "chinchiro") newChin();
+    else if (game === "yacht") newYacht();
     else newGame(); // ゲーム1・ジジ抜き
   }
 
 
 
+  buildDfOpts();
   syncSetup();
 
   // ===== BGM（ループ・ミュート切替。最初の操作で再生開始） =====

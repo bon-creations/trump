@@ -54,6 +54,7 @@
   .otd{width:82%;height:82%;border-radius:50%;box-shadow:0 2px 3px rgba(0,0,0,.5)}
   .otd.bk{background:radial-gradient(circle at 35% 30%,#666,#111 70%)}
   .otd.wh{background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf 75%)}
+  .g2bar{position:sticky;bottom:0;z-index:5;background:#0e2a1c;box-shadow:0 -6px 14px rgba(0,0,0,.45)}
   #optDf{display:flex;flex-direction:column;gap:8px}
   #optDf .dfrow{display:flex;gap:10px;align-items:center;text-align:left}
   #optDf .opt{min-width:132px;flex:0 0 auto}
@@ -442,7 +443,8 @@
   <div class="status" id="g2Status"></div>
   <div class="hintbar" id="hint3"></div>
   <div class="panel" id="g2Table"></div>
-  <div class="panel" style="padding:10px">
+  <div class="panel g2bar" style="padding:10px">
+    <div class="gi-sub" id="g2BarMsg" style="text-align:center;margin:0 0 8px;font-size:14px;color:var(--gold)"></div>
     <div class="row" style="justify-content:space-between">
       <button class="btn ghost" id="g2Pass" style="display:none">パス</button>
       <button class="btn" id="g2Act" style="display:none"></button>
@@ -1079,7 +1081,7 @@ function speak(name, key){
   const RK = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
   const SUITS4 = ["♠","♥","♦","♣"];
   function g2Log(m){ G2.logs.unshift(m); G2.logs = G2.logs.slice(0, 40); $("g2Log").innerHTML = G2.logs.map(x => `<div>${x}</div>`).join(""); }
-  function g2Status(t){ $("g2Status").textContent = t; }
+  function g2Status(t){ $("g2Status").textContent = t; $("g2BarMsg").textContent = t; }
   function g2Names(){ return [HUMAN, ...CPU_NAMES.slice(0, cfg.count - 1)]; }
   function g2Result(title, rows){
     $("resTitle").textContent = title;

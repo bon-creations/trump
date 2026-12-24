@@ -327,7 +327,7 @@
 5. 1〜6の目の合計が<b>63点以上</b>なら、ボーナス35点です。<br>
 6. 12ラウンドの合計点が最終得点です。ベストスコアは記録されます。
   </div></details>
-  <details class="rb" data-g="mahjong"><summary>麻雀ソリティア</summary>
+  <details class="rb" data-g="mahjong"><summary>ボン雀ソリティア</summary>
   <div class="rules">
     1. 同じ絵柄の牌を2枚選ぶと、ペアが消えます。<br>
 2. 選べるのは、上に別の牌がなく、<b>左右のどちらかが空いている牌</b>だけです。<br>
@@ -367,7 +367,7 @@
     <button class="opt" data-g="othello">オセロ</button>
     <button class="opt" data-g="chinchiro">チンチロ</button>
     <button class="opt" data-g="yacht">ヨット</button>
-    <button class="opt" data-g="mahjong">麻雀ソリティア</button>
+    <button class="opt" data-g="mahjong">ボン雀ソリティア</button>
   </div>
   <div class="gi" id="gameInfo"></div>
   <div id="boxCount">
@@ -2194,7 +2194,7 @@ function speak(name, key){
                  hint:"「サイコロをふる」を押そう。役が出なければ3回までふり直せるよ。" },
     yacht:     { name:"ヨット", desc:"<b>ひとり用</b>のサイコロゲーム。5つのサイコロを3回までふって、12の役を1つずつ埋めて合計点をきそう。", n:0, l:0,
                  hint:"キープしたいサイコロを押して、もう一度ふろう。決まったら役のボタンを押して点にするよ。" },
-    mahjong:   { name:"麻雀ソリティア", desc:"<b>ひとり用</b>。同じ絵柄の牌を2枚選んで消していく。START を押すと別の画面で遊ぶよ。", n:0, l:0, hint:"" }
+    mahjong:   { name:"ボン雀ソリティア", desc:"<b>ひとり用</b>。同じ絵柄の牌を2枚選んで消していく。START を押すと別の画面で遊ぶよ。", n:0, l:0, hint:"" }
   };
   function syncSetup(){
     const g = GINFO[game] || GINFO.baba;

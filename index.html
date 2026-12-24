@@ -43,6 +43,8 @@
   .opt.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
   .step{font-size:16px;font-weight:bold;color:var(--gold);margin:16px 0 8px;text-align:left}
   #optGame{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+  #optGame .opt::after{content:attr(data-s);display:block;font-size:11px;letter-spacing:1px;color:var(--gold);margin-top:2px}
+  #optGame .opt.on::after{color:var(--ink)}
   .gi{border:2px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:10px;background:rgba(0,0,0,.22);line-height:1.7;font-size:15px;text-align:left}
   .gi b{color:var(--gold)}
   .gi-sub{font-size:13px;opacity:.85;margin-top:6px;line-height:1.6;text-align:left}
@@ -203,13 +205,12 @@
 5. 最後にジョーカーを持っていた人が<b>負け</b>です。<br>
 ※ CPUの手札は裏向きです。カードを選ぶときは、ボンのカードを押してください。
   </div></details>
-  <details class="rb" data-g="pig"><summary>ぶたのしっぽ</summary>
+  <details class="rb" data-g="jiji"><summary>ジジ抜き</summary>
   <div class="rules">
-    1. 輪のカードは裏向きに並んでいます。<br>
-2. 自分の番では、輪のカードを1枚めくって場に出すか、取った札を1枚場に出します。<br>
-3. 場の一番上と同じマークか同じ数字のカードが出たら、場のカードを<b>全部取ります</b>。<br>
-4. カードがなくなったら、取った札が<b>一番少ない人</b>の勝ちです。<br>
-※ CPUは取った札と場の状況を見て、取れるカードがあれば出します。
+    1. ジョーカーは使いません。52枚から<b>1枚をランダムに抜いて</b>、残りを配ります（抜いた札は見られません）。<br>
+2. 遊び方はババ抜きと同じです。ペアを捨てて、右どなりの人から1枚ずつ引きます。<br>
+3. 抜いた札と同じ数字が1枚だけ余るので、それが<b>ジジ</b>です。誰がジジを持っているかは、最後までわかりません。<br>
+4. 最後までジジを持っていた人が<b>負け</b>です。
   </div></details>
   <details class="rb" data-g="mem"><summary>神経衰弱</summary>
   <div class="rules">
@@ -220,6 +221,23 @@
 5. 全部取り終わったとき、ペアが<b>一番多い人</b>の勝ちです。<br>
 ※ NORMAL・HARDのCPUは、見たカードを覚えています。
   </div></details>
+  <details class="rb" data-g="chinchiro"><summary>ボンころ</summary>
+  <div class="rules">
+    1. サイコロ3つをふって、出た目の「役」で勝負します。全部で5ラウンドです。<br>
+2. 役が出るまで、1人<b>3回まで</b>ふり直せます。3回で役が出なければ「目なし」です。<br>
+3. 強さ：<b>ピンゾロ</b>（1-1-1）→ <b>ゾロ目</b>（6が最強、2が最弱）→ <b>シゴロ</b>（4-5-6）→ <b>目</b>（2つ同じ目のとき、残りの1つが目。6が最強）→ 目なし → <b>ヒフミ</b>（1-2-3、最弱）<br>
+4. ラウンドで一番強い役の人が点をもらいます（ピンゾロ3点、ゾロ目・シゴロ2点、それ以外1点）。同じ強さなら引き分けで、点はありません。<br>
+5. 5ラウンドで、点が一番多い人の勝ちです。<br>
+※ 賭けはありません。
+  </div></details>
+  <details class="rb" data-g="pig"><summary>ぶたのしっぽ</summary>
+  <div class="rules">
+    1. 輪のカードは裏向きに並んでいます。<br>
+2. 自分の番では、輪のカードを1枚めくって場に出すか、取った札を1枚場に出します。<br>
+3. 場の一番上と同じマークか同じ数字のカードが出たら、場のカードを<b>全部取ります</b>。<br>
+4. カードがなくなったら、取った札が<b>一番少ない人</b>の勝ちです。<br>
+※ CPUは取った札と場の状況を見て、取れるカードがあれば出します。
+  </div></details>
   <details class="rb" data-g="shichi"><summary>七並べ</summary>
   <div class="rules">
     1. 52枚を全員に配ります。ジョーカーは使いません。<br>
@@ -229,6 +247,76 @@
 5. 出せるカードがないときは「パス」を押します。<br>
 6. 手札が<b>最初になくなった人</b>の勝ちです。全員がパスしたときは、手札が一番少ない人の勝ちです。<br>
 ※ 出せるカードは、金色の枠で光ります。
+  </div></details>
+  <details class="rb" data-g="blackjack"><summary>ぎりぎり21</summary>
+  <div class="rules">
+    1. カードの点数の合計が、<b>21に近い方</b>の勝ちです。<br>
+2. 2〜10は数字のとおり、J・Q・Kは10点です。Aは、1点か11点の都合のいい方になります。<br>
+3. 最初に2枚ずつ配られます。ディーラーボンの1枚は、裏向きです。<br>
+4. 「ヒット」で1枚追加、「スタンド」でそのまま勝負します。<br>
+5. 合計が22以上になると<b>バースト</b>で負けです。<br>
+6. ディーラーは、17以上になるまで引き続けます。<br>
+※ 賭けや、ダブルダウンなどはありません。
+  </div></details>
+  <details class="rb" data-g="fiftyone"><summary>51</summary>
+  <div class="rules">
+    1. 52枚から、各自に5枚が配られます。ジョーカーは使いません。<br>
+2. 順番に、手札から1枚出します。出したカードの点数が、場の合計に足されます。<br>
+3. 点数は、Aが1点、2〜10は数字のとおり、J・Q・Kは10点です。<br>
+4. 合計が<b>ちょうど51</b>になる札を出した人の負けです。<br>
+5. 合計が51を超える札は出せません。出せる札がなくなった人も負けです。<br>
+※ 手札は補充されません。5枚の使いどころがポイントです。
+  </div></details>
+  <details class="rb" data-g="othello"><summary>くるりボン</summary>
+  <div class="rules">
+    1. 8×8の盤で、CPUと<b>1対1</b>で遊びます。あなたが黒（先手）、CPUが白です。<br>
+2. 自分の石で相手の石をはさめるマスに、石を置きます。はさまれた石は、自分の色にひっくり返ります（たて・よこ・ななめ）。<br>
+3. 置ける場所は、金色の点で光ります。置ける場所がないときは、自動でパスになります。<br>
+4. 二人とも置けなくなったら終わりです。石が<b>多い方</b>の勝ちです。<br>
+※ EASYは、ランダムに置きます。NORMALは、ひっくり返せる枚数が多い場所を選びます。HARDは、角を取るのが得意です。
+  </div></details>
+  <details class="rb" data-g="solitaire"><summary>ソリティア</summary>
+  <div class="rules">
+    1. クロンダイクという、一人用のルールです。<br>
+2. 場には7つの列があります。<b>赤と黒を交互</b>に、大きい数字から小さい数字へ重ねられます（黒の7の上に、赤の6）。<br>
+3. 空いた列には、Kだけ置けます。<br>
+4. 右上の4つの置き場には、マークごとに<b>AからKの順</b>で積みます。<br>
+5. 動かしたいカードを押して選び、置き場所を押します。山札を押すと、1枚めくれます。山札がなくなったら、もう一度押すと、めくったカードが山札に戻ります。<br>
+6. 52枚すべてを右上に積めば、クリアです。
+  </div></details>
+  <details class="rb" data-g="mahjong"><summary>ボン雀ソリティア</summary>
+  <div class="rules">
+    1. 同じ絵柄の牌を2枚選ぶと、ペアが消えます。<br>
+2. 選べるのは、上に別の牌がなく、<b>左右のどちらかが空いている牌</b>だけです。<br>
+3. すべての牌を消せばクリアです。<br>
+4. 困ったときは「ヒント」、行き詰まったら「シャッフル」を使います。「1手もどす」もできます。<br>
+※ このゲームは、START を押すと別の画面で遊びます。
+  </div></details>
+  <details class="rb" data-g="yacht"><summary>ごろごろ5つ</summary>
+  <div class="rules">
+    1. <b>ひとり用</b>で、全12ラウンドです。<br>
+2. 各ラウンド、5つのサイコロを<b>3回まで</b>ふれます。2回目からは、キープしたいサイコロを押して金色にすると、ふり直しません。<br>
+3. ふり終わったら、まだ使っていない役を<b>1つ</b>えらんで、点にします。合わない役をえらぶと0点です。同じ役は1回しか使えません。<br>
+4. 役：1〜6の目（その目の合計）／チョイス（5つの合計）／フォーカード（同じ目が4つ以上で、5つの合計）／フルハウス（3つ＋2つで、5つの合計）／スモールS（4つ連続で15点）／ラージS（5つ連続で30点）／ヨット（5つ全部同じで50点）<br>
+5. 1〜6の目の合計が<b>63点以上</b>なら、ボーナス35点です。<br>
+6. 12ラウンドの合計点が最終得点です。ベストスコアは記録されます。
+  </div></details>
+  <details class="rb" data-g="poker"><summary>ボンカー</summary>
+  <div class="rules">
+    1. 5枚が配られます。ジョーカーは使いません。<br>
+2. 交換したいカードを押して選び、「交換する」を押します。交換は<b>1回だけ</b>です。<br>
+3. CPUも交換したあと、全員の手札を見せ合います。<br>
+4. 役が一番強い人の勝ちです。<br>
+　強い順：ストレートフラッシュ → フォーカード → フルハウス → フラッシュ → ストレート → スリーカード → ツーペア → ワンペア → ハイカード<br>
+※ 賭けはありません。Aは一番強いカードで、A-2-3-4-5のストレートも作れます。
+  </div></details>
+  <details class="rb" data-g="speed"><summary>スピード</summary>
+  <div class="rules">
+    1. ボンのCPUと<b>1対1</b>で、同時に遊びます。順番はありません。<br>
+2. 真ん中には、場のカードが4枚あります。手札のカードが、場のカードの<b>±1の数字</b>（5なら4か6）なら、重ねて出せます。AとKはつながっています。<br>
+3. 手札が減ったら、自分の山札から1枚ずつ補充されます。<br>
+4. 二人とも出せなくなったら、「ひっくり返す」を押します。山札から1枚ずつ手札に加わります。<br>
+5. 手札と山札が先になくなった人の勝ちです。
   </div></details>
   <details class="rb" data-g="daifugo"><summary>大ごちそう</summary>
   <div class="rules">
@@ -250,92 +338,6 @@
 ・<b>スペ3返し</b>：場がジョーカー1枚のとき、♠の3 1枚で勝てます。<br>
 ※ 初めの設定は、8切り・革命・しばりがONです。選んだルールは次回も覚えています。
   </div></details>
-  <details class="rb" data-g="speed"><summary>スピード</summary>
-  <div class="rules">
-    1. ボンのCPUと<b>1対1</b>で、同時に遊びます。順番はありません。<br>
-2. 真ん中には、場のカードが4枚あります。手札のカードが、場のカードの<b>±1の数字</b>（5なら4か6）なら、重ねて出せます。AとKはつながっています。<br>
-3. 手札が減ったら、自分の山札から1枚ずつ補充されます。<br>
-4. 二人とも出せなくなったら、「ひっくり返す」を押します。山札から1枚ずつ手札に加わります。<br>
-5. 手札と山札が先になくなった人の勝ちです。
-  </div></details>
-  <details class="rb" data-g="solitaire"><summary>ソリティア</summary>
-  <div class="rules">
-    1. クロンダイクという、一人用のルールです。<br>
-2. 場には7つの列があります。<b>赤と黒を交互</b>に、大きい数字から小さい数字へ重ねられます（黒の7の上に、赤の6）。<br>
-3. 空いた列には、Kだけ置けます。<br>
-4. 右上の4つの置き場には、マークごとに<b>AからKの順</b>で積みます。<br>
-5. 動かしたいカードを押して選び、置き場所を押します。山札を押すと、1枚めくれます。山札がなくなったら、もう一度押すと、めくったカードが山札に戻ります。<br>
-6. 52枚すべてを右上に積めば、クリアです。
-  </div></details>
-  <details class="rb" data-g="poker"><summary>ボンカー</summary>
-  <div class="rules">
-    1. 5枚が配られます。ジョーカーは使いません。<br>
-2. 交換したいカードを押して選び、「交換する」を押します。交換は<b>1回だけ</b>です。<br>
-3. CPUも交換したあと、全員の手札を見せ合います。<br>
-4. 役が一番強い人の勝ちです。<br>
-　強い順：ストレートフラッシュ → フォーカード → フルハウス → フラッシュ → ストレート → スリーカード → ツーペア → ワンペア → ハイカード<br>
-※ 賭けはありません。Aは一番強いカードで、A-2-3-4-5のストレートも作れます。
-  </div></details>
-  <details class="rb" data-g="blackjack"><summary>ぎりぎり21</summary>
-  <div class="rules">
-    1. カードの点数の合計が、<b>21に近い方</b>の勝ちです。<br>
-2. 2〜10は数字のとおり、J・Q・Kは10点です。Aは、1点か11点の都合のいい方になります。<br>
-3. 最初に2枚ずつ配られます。ディーラーボンの1枚は、裏向きです。<br>
-4. 「ヒット」で1枚追加、「スタンド」でそのまま勝負します。<br>
-5. 合計が22以上になると<b>バースト</b>で負けです。<br>
-6. ディーラーは、17以上になるまで引き続けます。<br>
-※ 賭けや、ダブルダウンなどはありません。
-  </div></details>
-  <details class="rb" data-g="jiji"><summary>ジジ抜き</summary>
-  <div class="rules">
-    1. ジョーカーは使いません。52枚から<b>1枚をランダムに抜いて</b>、残りを配ります（抜いた札は見られません）。<br>
-2. 遊び方はババ抜きと同じです。ペアを捨てて、右どなりの人から1枚ずつ引きます。<br>
-3. 抜いた札と同じ数字が1枚だけ余るので、それが<b>ジジ</b>です。誰がジジを持っているかは、最後までわかりません。<br>
-4. 最後までジジを持っていた人が<b>負け</b>です。
-  </div></details>
-  <details class="rb" data-g="fiftyone"><summary>51</summary>
-  <div class="rules">
-    1. 52枚から、各自に5枚が配られます。ジョーカーは使いません。<br>
-2. 順番に、手札から1枚出します。出したカードの点数が、場の合計に足されます。<br>
-3. 点数は、Aが1点、2〜10は数字のとおり、J・Q・Kは10点です。<br>
-4. 合計が<b>ちょうど51</b>になる札を出した人の負けです。<br>
-5. 合計が51を超える札は出せません。出せる札がなくなった人も負けです。<br>
-※ 手札は補充されません。5枚の使いどころがポイントです。
-  </div></details>
-  <details class="rb" data-g="othello"><summary>くるりボン</summary>
-  <div class="rules">
-    1. 8×8の盤で、CPUと<b>1対1</b>で遊びます。あなたが黒（先手）、CPUが白です。<br>
-2. 自分の石で相手の石をはさめるマスに、石を置きます。はさまれた石は、自分の色にひっくり返ります（たて・よこ・ななめ）。<br>
-3. 置ける場所は、金色の点で光ります。置ける場所がないときは、自動でパスになります。<br>
-4. 二人とも置けなくなったら終わりです。石が<b>多い方</b>の勝ちです。<br>
-※ EASYは、ランダムに置きます。NORMALは、ひっくり返せる枚数が多い場所を選びます。HARDは、角を取るのが得意です。
-  </div></details>
-  <details class="rb" data-g="chinchiro"><summary>ボンころ</summary>
-  <div class="rules">
-    1. サイコロ3つをふって、出た目の「役」で勝負します。全部で5ラウンドです。<br>
-2. 役が出るまで、1人<b>3回まで</b>ふり直せます。3回で役が出なければ「目なし」です。<br>
-3. 強さ：<b>ピンゾロ</b>（1-1-1）→ <b>ゾロ目</b>（6が最強、2が最弱）→ <b>シゴロ</b>（4-5-6）→ <b>目</b>（2つ同じ目のとき、残りの1つが目。6が最強）→ 目なし → <b>ヒフミ</b>（1-2-3、最弱）<br>
-4. ラウンドで一番強い役の人が点をもらいます（ピンゾロ3点、ゾロ目・シゴロ2点、それ以外1点）。同じ強さなら引き分けで、点はありません。<br>
-5. 5ラウンドで、点が一番多い人の勝ちです。<br>
-※ 賭けはありません。
-  </div></details>
-  <details class="rb" data-g="yacht"><summary>ごろごろ5つ</summary>
-  <div class="rules">
-    1. <b>ひとり用</b>で、全12ラウンドです。<br>
-2. 各ラウンド、5つのサイコロを<b>3回まで</b>ふれます。2回目からは、キープしたいサイコロを押して金色にすると、ふり直しません。<br>
-3. ふり終わったら、まだ使っていない役を<b>1つ</b>えらんで、点にします。合わない役をえらぶと0点です。同じ役は1回しか使えません。<br>
-4. 役：1〜6の目（その目の合計）／チョイス（5つの合計）／フォーカード（同じ目が4つ以上で、5つの合計）／フルハウス（3つ＋2つで、5つの合計）／スモールS（4つ連続で15点）／ラージS（5つ連続で30点）／ヨット（5つ全部同じで50点）<br>
-5. 1〜6の目の合計が<b>63点以上</b>なら、ボーナス35点です。<br>
-6. 12ラウンドの合計点が最終得点です。ベストスコアは記録されます。
-  </div></details>
-  <details class="rb" data-g="mahjong"><summary>ボン雀ソリティア</summary>
-  <div class="rules">
-    1. 同じ絵柄の牌を2枚選ぶと、ペアが消えます。<br>
-2. 選べるのは、上に別の牌がなく、<b>左右のどちらかが空いている牌</b>だけです。<br>
-3. すべての牌を消せばクリアです。<br>
-4. 困ったときは「ヒント」、行き詰まったら「シャッフル」を使います。「1手もどす」もできます。<br>
-※ このゲームは、START を押すと別の画面で遊びます。
-  </div></details>
   <div class="row" style="margin-top:12px"><button class="btn" data-back>もどる</button></div>
 </section>
 
@@ -352,23 +354,23 @@
 <!-- ゲーム開始設定 -->
 <section id="scrSetup" class="panel hidden">
   <h2 style="color:var(--gold);margin-top:0">ゲームの設定</h2>
-  <div class="step">① あそぶゲームを えらぶ</div>
+  <div class="step">① あそぶゲームを えらぶ <span style="font-size:12px;opacity:.85">（上から かんたん順 ★）</span></div>
   <div class="row" id="optGame">
-    <button class="opt on" data-g="baba">ババ抜き</button>
-    <button class="opt" data-g="pig">ぶたのしっぽ</button>
-    <button class="opt" data-g="mem">神経衰弱</button>
-    <button class="opt" data-g="shichi">七並べ</button>
-    <button class="opt" data-g="daifugo">大ごちそう</button>
-    <button class="opt" data-g="speed">スピード</button>
-    <button class="opt" data-g="solitaire">ソリティア</button>
-    <button class="opt" data-g="poker">ボンカー</button>
-    <button class="opt" data-g="blackjack">ぎりぎり21</button>
-    <button class="opt" data-g="jiji">ジジ抜き</button>
-    <button class="opt" data-g="fiftyone">51</button>
-    <button class="opt" data-g="othello">くるりボン</button>
-    <button class="opt" data-g="chinchiro">ボンころ</button>
-    <button class="opt" data-g="yacht">ごろごろ5つ</button>
-    <button class="opt" data-g="mahjong">ボン雀ソリティア</button>
+    <button class="opt on" data-s="★☆☆" data-g="baba">ババ抜き</button>
+    <button class="opt" data-s="★☆☆" data-g="jiji">ジジ抜き</button>
+    <button class="opt" data-s="★☆☆" data-g="mem">神経衰弱</button>
+    <button class="opt" data-s="★☆☆" data-g="chinchiro">ボンころ</button>
+    <button class="opt" data-s="★★☆" data-g="pig">ぶたのしっぽ</button>
+    <button class="opt" data-s="★★☆" data-g="shichi">七並べ</button>
+    <button class="opt" data-s="★★☆" data-g="blackjack">ぎりぎり21</button>
+    <button class="opt" data-s="★★☆" data-g="fiftyone">51</button>
+    <button class="opt" data-s="★★☆" data-g="othello">くるりボン</button>
+    <button class="opt" data-s="★★☆" data-g="solitaire">ソリティア</button>
+    <button class="opt" data-s="★★☆" data-g="mahjong">ボン雀ソリティア</button>
+    <button class="opt" data-s="★★★" data-g="yacht">ごろごろ5つ</button>
+    <button class="opt" data-s="★★★" data-g="poker">ボンカー</button>
+    <button class="opt" data-s="★★★" data-g="speed">スピード</button>
+    <button class="opt" data-s="★★★" data-g="daifugo">大ごちそう</button>
   </div>
   <div class="gi" id="gameInfo"></div>
   <div id="boxCount">

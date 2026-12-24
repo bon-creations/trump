@@ -33,9 +33,9 @@ select{min-height:40px;padding:5px 30px 5px 10px;border:1.5px solid var(--khaki)
 .board-wrap{margin:12px auto 0;overflow-x:auto;overscroll-behavior-x:contain;padding:8px 0 14px}
 .board{position:relative;width:100%;max-width:740px;margin:auto;min-width:290px;touch-action:pan-y}
 .tile{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:2px 1px;border:1.5px solid #9B875D;border-radius:5px;background:linear-gradient(145deg,#fffef8 0%,#F6EEDC 72%,#E4D4B5 100%);box-shadow:2px 3px 0 #8B7956, inset 0 0 0 1px #fff;cursor:pointer;color:var(--ink);transition:filter .12s,transform .12s,opacity .15s}
-.tile .face{width:100%;height:76%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:serif;font-size:clamp(12px,2.7vw,24px);line-height:1}
-.tile img{width:92%;height:92%;object-fit:contain}
-.tile .mark{font-size:clamp(7px,1.15vw,10px);line-height:1;color:#75644E;letter-spacing:.02em}
+.tile .face{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:serif;font-size:clamp(12px,2.7vw,24px);line-height:1}
+.tile img{width:96%;height:96%;object-fit:contain}
+.tile .mark{display:none;font-size:clamp(7px,1.15vw,10px);line-height:1;color:#75644E;letter-spacing:.02em}
 .tile.blocked{filter:brightness(.78) saturate(.65);cursor:not-allowed}
 .tile.free:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .tile.selected{outline:3px solid #B32645;outline-offset:1px;transform:translateY(-5px);z-index:20!important;filter:brightness(1.06)}
@@ -91,21 +91,44 @@ footer a{color:var(--khaki)}
 (function(){
 "use strict";
 var BON=[
- {id:"oko",name:"おこボン",src:"https://bon-creations.github.io/museum/square_oko.png"},
- {id:"hyoe",name:"ひょえボン",src:"https://bon-creations.github.io/museum/square_hyoe.png"},
- {id:"niko",name:"にこボン",src:"https://bon-creations.github.io/museum/square_niko.png"},
- {id:"mogu",name:"もぐボン",src:"https://bon-creations.github.io/museum/square_mogu.png"},
- {id:"nemu",name:"ねむボン",src:"https://bon-creations.github.io/museum/square_nemu.png"},
- {id:"tere",name:"てれボン",src:"https://bon-creations.github.io/museum/square_tere.png"},
- {id:"niji",name:"にじボン",src:"https://bon-creations.github.io/museum/square_niji.png"}
+ {id:"oko",name:"おこボン",src:"tiles/oko.webp"},
+ {id:"niko",name:"にこボン",src:"tiles/niko.webp"},
+ {id:"hyoe",name:"ひょえボン",src:"tiles/hyoe.webp"},
+ {id:"nemu",name:"ねむボン",src:"tiles/nemu.webp"},
+ {id:"mogu",name:"もぐボン",src:"tiles/mogu.webp"},
+ {id:"tere",name:"てれボン",src:"tiles/tere.webp"},
+ {id:"niji",name:"にじボン",src:"tiles/niji.webp"},
+ {id:"n_niji",name:"にじボン★",src:"tiles/n_niji.webp"},
+ {id:"n_niko",name:"にこボン★",src:"tiles/n_niko.webp"},
+ {id:"n_tere",name:"てれボン★",src:"tiles/n_tere.webp"},
+ {id:"n_nemu",name:"ねむボン★",src:"tiles/n_nemu.webp"},
+ {id:"n_hyoe",name:"ひょえボン★",src:"tiles/n_hyoe.webp"},
+ {id:"red1",name:"おこボン①",src:"tiles/red1.webp"},
+ {id:"red2",name:"おこボン②",src:"tiles/red2.webp"},
+ {id:"red3",name:"おこボン③",src:"tiles/red3.webp"},
+ {id:"red4",name:"おこボン④",src:"tiles/red4.webp"},
+ {id:"yellow1",name:"にこボン①",src:"tiles/yellow1.webp"},
+ {id:"yellow2",name:"にこボン②",src:"tiles/yellow2.webp"},
+ {id:"yellow3",name:"にこボン③",src:"tiles/yellow3.webp"},
+ {id:"yellow4",name:"にこボン④",src:"tiles/yellow4.webp"},
+ {id:"blue1",name:"ひょえボン①",src:"tiles/blue1.webp"},
+ {id:"blue2",name:"ひょえボン②",src:"tiles/blue2.webp"},
+ {id:"blue3",name:"ひょえボン③",src:"tiles/blue3.webp"},
+ {id:"blue4",name:"ひょえボン④",src:"tiles/blue4.webp"},
+ {id:"green1",name:"もぐボン①",src:"tiles/green1.webp"},
+ {id:"green2",name:"もぐボン②",src:"tiles/green2.webp"},
+ {id:"green3",name:"もぐボン③",src:"tiles/green3.webp"},
+ {id:"green4",name:"もぐボン④",src:"tiles/green4.webp"},
+ {id:"pink1",name:"てれボン①",src:"tiles/pink1.webp"},
+ {id:"pink2",name:"てれボン②",src:"tiles/pink2.webp"},
+ {id:"pink3",name:"てれボン③",src:"tiles/pink3.webp"},
+ {id:"pink4",name:"てれボン④",src:"tiles/pink4.webp"},
+ {id:"purple1",name:"ねむボン①",src:"tiles/purple1.webp"},
+ {id:"purple2",name:"ねむボン②",src:"tiles/purple2.webp"},
+ {id:"purple3",name:"ねむボン③",src:"tiles/purple3.webp"},
+ {id:"purple4",name:"ねむボン④",src:"tiles/purple4.webp"}
 ];
-var MOTIFS=[
- ["🌈","にじ"],["🍊","くだもの"],["柿","かき"],["⭐","ほし"],["🌸","さくら"],["🍀","よつば"],["🎵","おんぷ"],
- ["🎐","ふうりん"],["🪷","はな"],["🧸","ぬい"],["📚","ほん"],["🎨","えのぐ"],["🪇","がっき"],["🏠","おうち"],
- ["🪁","たこ"],["🧩","ぱずる"],["🪄","まほう"],["🪴","しょくぶつ"],["☀️","たいよう"],["🌙","つき"],["☁️","くも"],
- ["❄️","ゆき"],["🍄","きのこ"],["🪺","す"],["🫧","あわ"],["💎","ほうせき"],["🪶","はね"],["🛤️","せんろ"],["🎁","おくりもの"]
-];
-var faces=BON.map(function(b){return {id:b.id,name:b.name,src:b.src}}).concat(MOTIFS.map(function(m,i){return {id:"m"+i,name:m[1],emoji:m[0]}}));
+var faces=BON.map(function(b){return {id:b.id,name:b.name,src:b.src}});
 var board=document.getElementById("board"),message=document.getElementById("message"),level=document.getElementById("level");
 var remainingEl=document.getElementById("remaining"),pairsEl=document.getElementById("pairs"),timerEl=document.getElementById("timer"),bestEl=document.getElementById("best"),undoBtn=document.getElementById("undo");
 var tiles=[],selected=null,history=[],pairs=0,seconds=0,timer=null,started=false,finished=false,hintIds=[];

@@ -241,7 +241,7 @@ function win(){
  finished=true;clearInterval(timer);timer=null;
  var best=0;try{best=Number(localStorage.getItem(BEST_KEY)||0);if(!best||seconds<best){localStorage.setItem(BEST_KEY,String(seconds));best=seconds}localStorage.setItem(WINS_KEY,String(Number(localStorage.getItem(WINS_KEY)||0)+1))}catch(e){}
  bestEl.textContent=best?formatTime(best):"--:--";
- message.textContent="クリア！ 七人のボンたちと牌をぜんぶ消したぞ。お見事！";
+ message.textContent="ボン！ クリア！ ボンたちの牌をぜんぶ消したぞ。お見事！";
 }
 function newGame(){
  clearInterval(timer);timer=null;started=false;finished=false;seconds=0;pairs=0;selected=null;history=[];clearHint();tiles=makeTiles();createElements();updateTimer();message.textContent="同じ絵柄の、動かせる牌を2枚選ぼう。";undoBtn.disabled=true;

@@ -221,6 +221,14 @@
 5. 全部取り終わったとき、ペアが<b>一番多い人</b>の勝ちです。<br>
 ※ NORMAL・HARDのCPUは、見たカードを覚えています。
   </div></details>
+  <details class="rb" data-g="korokoro"><summary>ころころ競走</summary>
+  <div class="rules">
+    1. ころころ転がって走る6体のボンが、ゴールをめざして競走します。<br>
+2. 走りだす前に、<b>1着になりそうなボン</b>を1体えらびます。<br>
+3. 走りだしたら、見守るだけです。1着を当てたらあなたの勝ちです。<br>
+4. 何回でも遊べます。<br>
+※ ボン界では食べ物を賭ける遊びもありますが、ここでは賭けはありません。
+  </div></details>
   <details class="rb" data-g="chinchiro"><summary>ボンころ</summary>
   <div class="rules">
     1. サイコロ3つをふって、出た目の「役」で勝負します。全部で5ラウンドです。<br>
@@ -361,6 +369,7 @@
     <button class="opt" data-s="★☆☆" data-g="jiji">ジジ抜き</button>
     <button class="opt" data-s="★☆☆" data-g="mem">神経衰弱</button>
     <button class="opt" data-s="★☆☆" data-g="chinchiro">ボンころ</button>
+    <button class="opt" data-s="★☆☆" data-g="korokoro">ころころ競走</button>
     <button class="opt" data-s="★★☆" data-g="pig">ぶたのしっぽ</button>
     <button class="opt" data-s="★★☆" data-g="shichi">七並べ</button>
     <button class="opt" data-s="★★☆" data-g="blackjack">ぎりぎり21</button>
@@ -1563,8 +1572,8 @@ function speak(name, key){
     g2Stop(); locked = false;
     const b = Array.from({ length: 8 }, () => Array(8).fill(0));
     b[3][3] = -1; b[3][4] = 1; b[4][3] = 1; b[4][4] = -1;
-    G2 = { kind: "othello", b, turn: 1, over: false, last: null, cpuName: CPU_NAMES[0], logs: [] };
-    showOnly($("scrG2")); $("g2Log").innerHTML = ""; g2Btns(null, null, null, null);
+    G2 = { kind: "othello", b, turn: 1, over: false, last: null, cpuName: CPU_NAMES[0], logs: [], hist: [], hint: null };
+    showOnly($("scrG2")); $("g2Log").innerHTML = ""; g2Btns("もどす", otUndo, "ヒント", otHint);
     g2Log(`くるりボン開始！ あなたは黒（先手）、${G2.cpuName}は白です。`);
     otTurn();
   }
@@ -1603,7 +1612,24 @@ function speak(name, key){
     }
     otPlace(pick, -1);
   }
+  function otUndo(){
+    if (!G2 || G2.kind !== "othello") return;
+    if (!G2.hist.length) { g2Status("もどせる手がありません"); return; }
+    clearTimeout(timer); const h = G2.hist.pop();
+    G2.b = h.b; G2.turn = 1; G2.last = h.last; G2.over = false; G2.hint = null; locked = false;
+    g2Log("1手もどしました。"); otTurn();
+  }
+  function otHint(){
+    if (!G2 || G2.kind !== "othello" || G2.over || G2.turn !== 1 || locked) return;
+    const mv = otMoves(G2.b, 1); if (!mv.length) return;
+    const W = (r, c) => { const er = r === 0 || r === 7, ec = c === 0 || c === 7; if (er && ec) return 100;
+      const nr = r <= 1 || r >= 6, nc = c <= 1 || c >= 6; if (nr && nc && !er && !ec) return -40; if (nr && nc) return -15; if (er || ec) return 8; return 1; };
+    mv.sort((a, b) => (W(b.r, b.c) * 3 + b.f.length) - (W(a.r, a.c) * 3 + a.f.length));
+    G2.hint = [mv[0].r, mv[0].c]; g2Status("ヒント：赤いわくのマスがおすすめです"); otRender();
+  }
   function otPlace(m, me){
+    if (me === 1) G2.hist.push({ b: G2.b.map(r => r.slice()), last: G2.last });
+    G2.hint = null;
     G2.b[m.r][m.c] = me; m.f.forEach(([r, c]) => { G2.b[r][c] = me; });
     G2.last = [m.r, m.c];
     g2Log(`${me === 1 ? "あなた" : G2.cpuName}が置きました（${m.f.length}枚ひっくり返した）`);
@@ -1631,6 +1657,7 @@ function speak(name, key){
       const cell = document.createElement("div"); cell.className = "otc";
       const v = G2.b[r][c];
       if (G2.last && G2.last[0] === r && G2.last[1] === c) cell.classList.add("lastmv");
+      if (G2.hint && G2.hint[0] === r && G2.hint[1] === c) cell.style.outline = "3px solid #e0314b";
       if (v) { const d = document.createElement("div"); d.className = "otd " + (v === 1 ? "bk" : "wh"); cell.appendChild(d); }
       const m = mv.find(x => x.r === r && x.c === c);
       if (m) { cell.classList.add("ok"); cell.onclick = () => { if (locked || G2.over || G2.turn !== 1) return; locked = true; otPlace(m, 1); }; }
@@ -1649,6 +1676,50 @@ function speak(name, key){
     if (s[0] === s[1]) return { rank: 10 + s[2], name: `目は${s[2]}`, pts: 1 };
     if (s[1] === s[2]) return { rank: 10 + s[0], name: `目は${s[0]}`, pts: 1 };
     return null;
+  }
+  // ---- ころころ競走（1着予想・賭けなし）----
+  const KORO = [["ごろごろボン","red3"],["ころりんボン","yellow2"],["ぷるぷるボン","blue1"],["ふわふわボン","pink1"],["のんびりボン","green1"],["ぴかぴかボン","purple3"]];
+  function newKoro(){
+    g2Stop(); locked = false;
+    G2 = { kind: "koro", pos: KORO.map(() => 0), pick: null, running: false, over: false, logs: [] };
+    showOnly($("scrG2")); $("g2Log").innerHTML = ""; g2Btns(null, null, null, null);
+    g2Log("ころころ競走！ 1着になりそうなボンをえらんでね。");
+    g2Status("1着になりそうなボンを えらんでください");
+    koroRender();
+  }
+  function koroRender(){
+    const t = $("g2Table"); t.innerHTML = "";
+    KORO.forEach(([name, col], i) => {
+      const lane = document.createElement("div");
+      lane.style.cssText = "position:relative;height:38px;margin:6px 0;border-radius:8px;background:#0003;overflow:hidden;" + (G2.pick === i ? "outline:2px solid var(--gold);" : "") + (G2.running ? "" : "cursor:pointer;");
+      const goal = document.createElement("div"); goal.style.cssText = "position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(#fff 0 6px,#222 6px 12px)"; lane.appendChild(goal);
+      const lb = document.createElement("div"); lb.textContent = (G2.pick === i ? "★" : "") + name; lb.style.cssText = "position:absolute;left:8px;top:2px;font-size:11px;opacity:.85;z-index:1"; lane.appendChild(lb);
+      const b = document.createElement("div");
+      b.innerHTML = `<img src="tiles/${col}.webp" alt="" style="width:30px;height:30px;object-fit:contain;display:block">`; b.style.cssText = `position:absolute;top:4px;left:calc(${Math.min(G2.pos[i], 100) * 0.88}% + 4px);transform:rotate(${G2.pos[i] * 12}deg)`;
+      lane.appendChild(b);
+      if (!G2.running && !G2.over) lane.onclick = () => koroPick(i);
+      t.appendChild(lane);
+    });
+  }
+  function koroPick(i){
+    if (!G2 || G2.running || G2.over) return;
+    G2.pick = i; G2.running = true; koroRender();
+    g2Log(`${KORO[i][0]}を 1着に予想しました。よーい、どん！`); g2Status(`${KORO[i][0]}を応援しよう！`);
+    koroStep();
+  }
+  function koroStep(){
+    if (!G2 || G2.kind !== "koro") return;
+    G2.pos = G2.pos.map(p => p + Math.random() * 3.2 + 0.4);
+    koroRender();
+    const fin = G2.pos.map((p, i) => [p, i]).filter(x => x[0] >= 100);
+    if (fin.length) {
+      fin.sort((a, b) => b[0] - a[0]); const w = fin[0][1];
+      G2.over = true; G2.running = false; g2Status(`${KORO[w][0]}が 1着！`);
+      const won = w === G2.pick;
+      return setTimeout(() => g2Result(won ? "かち！ 1着を当てました" : "ざんねん！ はずれ",
+        [["1着", KORO[w][0], won ? "当たり" : ""], ["予想", KORO[G2.pick][0], won ? "◎" : "×"]]), 1200);
+    }
+    timer = setTimeout(koroStep, 80);
   }
   function newChin(){
     g2Stop(); locked = false;
@@ -2216,6 +2287,8 @@ function speak(name, key){
                  hint:"手札を1枚出すと点数が足されるよ。合計が51になる札は出さないように！" },
     othello:   { name:"くるりボン", desc:"CPUと<b>1対1</b>。黒（あなた）と白でたがいにはさんで、ひっくり返す。最後に石が多い方の勝ち。", n:0, l:1,
                  hint:"金色の点があるマスに黒を置けるよ。置ける場所がないときは自動でパスになるよ。" },
+    korokoro:  { name:"ころころ競走", desc:"ころころ転がる6体のボンの競走。<b>1着になるボンを予想</b>して、当たったら勝ち。ひとりで気軽に遊べる。", n:0, l:0,
+                 hint:"1着になりそうなボンを1体えらぼう。えらんだら走りだすよ。" },
     chinchiro: { name:"ボンころ", desc:"サイコロ3つで役を出して勝負。5ラウンドで<b>点が多い人</b>の勝ち。ピンゾロ・ゾロ目・シゴロが強い。", n:1, l:0,
                  hint:"「サイコロをふる」を押そう。役が出なければ3回までふり直せるよ。" },
     yacht:     { name:"ごろごろ5つ", desc:"<b>ひとり用</b>のサイコロゲーム。5つのサイコロを3回までふって、12の役を1つずつ埋めて合計点をきそう。", n:0, l:0,
@@ -2280,6 +2353,7 @@ function speak(name, key){
     else if (game === "fiftyone") new51();
     else if (game === "othello") newOthello();
     else if (game === "chinchiro") newChin();
+    else if (game === "korokoro") newKoro();
     else if (game === "yacht") newYacht();
     else newGame(); // ゲーム1・ジジ抜き
   }

@@ -49,6 +49,7 @@
   .gi b{color:var(--gold)}
   .gi-sub{font-size:13px;opacity:.85;margin-top:6px;line-height:1.6;text-align:left}
   .guide{font-size:14px;line-height:1.9;opacity:.92;margin-top:14px;text-align:left;display:inline-block}
+  @keyframes bcfall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
   .otb{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#0b3b24;padding:4px;border-radius:8px;width:100%;max-width:420px;box-sizing:border-box;aspect-ratio:1;margin:0 auto}
   .otc{background:#1d7a47;display:flex;align-items:center;justify-content:center;border-radius:3px;position:relative}
   .otc.ok{cursor:pointer}.otc.ok::after{content:"";width:24%;height:24%;border-radius:50%;background:rgba(255,215,0,.85)}
@@ -562,7 +563,39 @@ function speak(name, key){
   const $ = (id) => document.getElementById(id);
   const show = (el, on) => el.classList.toggle("hidden", !on);
   const sections = ["scrName","scrTitle","scrRule","scrRecord","scrSetup","scrGame","scrPig","scrG2","scrResult"].map($);
-  function showOnly(el){ sections.forEach(s => show(s, s === el)); }
+  // ---- 効果音（WebAudio・♪ONのときだけ）と、勝ったときの紙ふぶき ----
+  let _ac = null;
+  function sfx(kind){
+    try {
+      if (localStorage.getItem("bon_card_club_bgm") === "off") return;
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (_ac.state === "suspended") _ac.resume();
+      const seq = kind === "win" ? [[523,0],[659,.12],[784,.24],[1047,.36]] : kind === "lose" ? [[392,0],[330,.16],[262,.32]] : [[880,0]];
+      seq.forEach(([f, t]) => {
+        const o = _ac.createOscillator(), g = _ac.createGain(), t0 = _ac.currentTime + t, d = kind === "tap" ? 0.06 : 0.16;
+        o.type = kind === "tap" ? "square" : "triangle"; o.frequency.value = f;
+        g.gain.setValueAtTime(kind === "tap" ? 0.04 : 0.09, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+        o.connect(g); g.connect(_ac.destination); o.start(t0); o.stop(t0 + d + 0.02);
+      });
+    } catch (e) {}
+  }
+  function confetti(){
+    const box = document.createElement("div"); box.style.cssText = "position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50";
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement("span"); p.textContent = ["✨","🎉","⭐","🍙"][i % 4];
+      p.style.cssText = `position:absolute;top:-30px;left:${Math.random() * 100}%;font-size:${16 + Math.random() * 14}px;animation:bcfall ${1.6 + Math.random() * 1.4}s ${Math.random() * .6}s ease-in forwards`;
+      box.appendChild(p);
+    }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 3800);
+  }
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".card, .otc.ok, .opt, .btn")) sfx("tap"); }, true);
+  function showOnly(el){
+    sections.forEach(s => show(s, s === el));
+    if (el === $("scrResult")) setTimeout(() => {
+      const win = /^(かち|ハイスコア)/.test($("resTitle").textContent);
+      sfx(win ? "win" : /^(まけ|ざんねん)/.test($("resTitle").textContent) ? "lose" : "tap"); if (win) confetti();
+    }, 50);
+  }
   function toast(msg){
     const t = $("toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1400);

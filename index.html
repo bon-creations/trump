@@ -345,6 +345,7 @@
 <section id="scrRecord" class="panel hidden">
   <h2 style="color:var(--gold);margin-top:0">戦績</h2>
   <div class="stats" id="statsBox"></div>
+  <div id="gameRecBox"></div>
   <div class="row" style="margin-top:14px">
     <button class="btn" data-back>もどる</button>
     <button class="btn" id="btnReset">データをリセット</button>
@@ -372,6 +373,7 @@
     <button class="opt" data-s="★★★" data-g="speed">スピード</button>
     <button class="opt" data-s="★★★" data-g="daifugo">大ごちそう</button>
   </div>
+  <div class="row" style="margin:4px 0"><button class="btn" id="btnRandom">🎲 おまかせで えらぶ</button></div>
   <div class="gi" id="gameInfo"></div>
   <div id="boxCount">
     <div class="step" id="stepCount">② 人数（あなたを ふくむ）</div>
@@ -606,6 +608,9 @@ function speak(name, key){
       `<div>最高順位<b>${s.best || "-"}</b></div>` +
       `<div>連勝<b>${s.streak}</b></div>` +
       `<div>最長連勝<b>${s.maxStreak}</b></div>`;
+    const gr = loadGrec();
+    const lines = Object.keys(GINFO).filter(k => gr[k]).map(k => `<tr><td>${GINFO[k].name}</td><td>${gr[k].plays}戦</td><td>${gr[k].wins}勝</td></tr>`).join("");
+    $("gameRecBox").innerHTML = lines ? `<div style="margin-top:12px;font-size:13px;color:var(--gold)">ほかのゲームの記録</div><table style="width:100%;font-size:13px">${lines}</table>` : "";
   }
 
   // ===== ゲーム状態 =====
@@ -866,15 +871,15 @@ function speak(name, key){
 
   document.querySelectorAll("#optCount .opt").forEach(b => b.onclick = () => {
     document.querySelectorAll("#optCount .opt").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); cfg.count = Number(b.dataset.n);
+    b.classList.add("on"); cfg.count = Number(b.dataset.n); saveSetup();
   });
   document.querySelectorAll("#optLevel .opt").forEach(b => b.onclick = () => {
     document.querySelectorAll("#optLevel .opt").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); cfg.level = b.dataset.l;
+    b.classList.add("on"); cfg.level = b.dataset.l; saveSetup();
   });
   $("btnReset").onclick = () => {
     if (!confirm("戦績を すべて消します。よろしいですか？")) return;
-    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    try { localStorage.removeItem(STORE_KEY); localStorage.removeItem("bon_card_club_games"); } catch (e) {}
     renderStats(); toast("戦績を リセットしました");
   };
 
@@ -1074,7 +1079,7 @@ function speak(name, key){
   $("btnRematch").onclick = () => startSelected();
   document.querySelectorAll("#optGame .opt").forEach(b => b.onclick = () => {
     document.querySelectorAll("#optGame .opt").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); game = b.dataset.g; syncSetup();
+    b.classList.add("on"); game = b.dataset.g; syncSetup(); saveSetup();
   });
   $("pRule").onclick = () => show($("pRulePanel"), $("pRulePanel").classList.contains("hidden"));
   $("pQuit").onclick = () => { if (confirm("ゲームをやめて タイトルに もどりますか？")) { clearTimeout(timer); P = null; showOnly($("scrTitle")); } };
@@ -1085,7 +1090,17 @@ function speak(name, key){
   function g2Log(m){ G2.logs.unshift(m); G2.logs = G2.logs.slice(0, 40); $("g2Log").innerHTML = G2.logs.map(x => `<div>${x}</div>`).join(""); }
   function g2Status(t){ $("g2Status").textContent = t; $("g2BarMsg").textContent = t; }
   function g2Names(){ return [HUMAN, ...CPU_NAMES.slice(0, cfg.count - 1)]; }
+  const GREC_KEY = "bon_card_club_games";
+  function loadGrec(){ try { return JSON.parse(localStorage.getItem(GREC_KEY)) || {}; } catch (e) { return {}; } }
+  function saveGrec(g, title){
+    if (!GINFO[g] || g === "baba" || g === "pig") return;
+    const win = /^(かち|ハイスコア)/.test(title), draw = /^ひきわけ/.test(title);
+    const all = loadGrec(), e = all[g] || { plays: 0, wins: 0, draws: 0 };
+    e.plays++; if (win) e.wins++; else if (draw) e.draws++;
+    all[g] = e; try { localStorage.setItem(GREC_KEY, JSON.stringify(all)); } catch (e2) {}
+  }
   function g2Result(title, rows){
+    saveGrec(game, title);
     $("resTitle").textContent = title;
     const body = $("resBody"); body.innerHTML = "";
     rows.forEach(r => { const tr = document.createElement("tr"); tr.innerHTML = `<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>`; body.appendChild(tr); });
@@ -1869,7 +1884,7 @@ function speak(name, key){
     const stock = deck.slice(k); stock.forEach(c => c.up = false);
     G2 = { kind: "sol", tab, stock, waste: [], found: { "♠": [], "♥": [], "♦": [], "♣": [] }, sel: null, over: false, logs: [] };
     showOnly($("scrG2")); $("g2Log").innerHTML = "";
-    g2Btns(null, null, null, null);
+    G2.hist = []; g2Btns("もどす", solUndo, null, null);
     g2Log("ソリティア開始！ 札を選んでから置き場所をタップして動かします。山札をタップするとめくれます。");
     solRender();
   }
@@ -1881,9 +1896,15 @@ function speak(name, key){
     d.textContent = c.up ? c.suit + RK[c.rank] : "■";
     return d;
   }
+  function solSnap(){ G2.hist.push(JSON.stringify({ tab: G2.tab, stock: G2.stock, waste: G2.waste, found: G2.found })); if (G2.hist.length > 300) G2.hist.shift(); }
+  function solUndo(){
+    if (!G2 || G2.kind !== "sol" || G2.over) return;
+    if (!G2.hist.length) { g2Status("もどせる手がありません"); return; }
+    Object.assign(G2, JSON.parse(G2.hist.pop())); G2.sel = null; g2Status("1手もどしました"); solRender();
+  }
   function solStock(){
     if (!G2 || G2.over) return;
-    G2.sel = null;
+    G2.sel = null; solSnap();
     if (G2.stock.length) { const c = G2.stock.pop(); c.up = true; G2.waste.push(c); }
     else if (G2.waste.length) { G2.waste.reverse().forEach(c => c.up = false); G2.stock = G2.waste; G2.waste = []; }
     solRender();
@@ -1918,6 +1939,7 @@ function speak(name, key){
       }
     }
     if (!ok) { g2Status("そこには置けません"); return solRender(); }
+    solSnap();
     if (src.type === "waste") G2.waste.pop(); else G2.tab[src.col].splice(src.idx);
     if (tgt.type === "found") G2.found[c.suit].push(c); else G2.tab[tgt.col].push(...stack);
     if (src.type === "tab") { const col = G2.tab[src.col]; if (col.length && !col[col.length - 1].up) col[col.length - 1].up = true; }
@@ -2200,6 +2222,21 @@ function speak(name, key){
                  hint:"キープしたいサイコロを押して、もう一度ふろう。決まったら役のボタンを押して点にするよ。" },
     mahjong:   { name:"ボン雀ソリティア", desc:"<b>ひとり用</b>。同じ絵柄の牌を2枚選んで消していく。START を押すと別の画面で遊ぶよ。", n:0, l:0, hint:"" }
   };
+  const SETUP_KEY = "bon_card_club_setup";
+  function saveSetup(){ try { localStorage.setItem(SETUP_KEY, JSON.stringify({ game, count: cfg.count, level: cfg.level })); } catch (e) {} }
+  function restoreSetup(){
+    let v = null; try { v = JSON.parse(localStorage.getItem(SETUP_KEY)); } catch (e) {}
+    if (!v) return;
+    if (GINFO[v.game]) game = v.game;
+    if ([2,3,4,5].includes(v.count)) cfg.count = v.count;
+    if (["easy","normal","hard"].includes(v.level)) cfg.level = v.level;
+    document.querySelectorAll("#optGame .opt").forEach(x => x.classList.toggle("on", x.dataset.g === game));
+    document.querySelectorAll("#optCount .opt").forEach(x => x.classList.toggle("on", Number(x.dataset.n) === cfg.count));
+    document.querySelectorAll("#optLevel .opt").forEach(x => x.classList.toggle("on", x.dataset.l === cfg.level));
+  }
+  function randomGame(){
+    const bs = [...document.querySelectorAll("#optGame .opt")]; bs[Math.floor(Math.random() * bs.length)].click();
+  }
   function syncSetup(){
     const g = GINFO[game] || GINFO.baba;
     $("gameInfo").innerHTML = "<b>" + g.name + "</b>　" + g.desc;
@@ -2250,6 +2287,7 @@ function speak(name, key){
 
 
   buildDfOpts();
+  restoreSetup(); $("btnRandom").onclick = randomGame;
   syncSetup();
 
   // ===== BGM（ループ・ミュート切替。最初の操作で再生開始） =====
